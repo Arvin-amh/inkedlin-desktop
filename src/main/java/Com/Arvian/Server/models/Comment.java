@@ -11,14 +11,13 @@ public class Comment {
 
     @JsonProperty("commentPostId")
     private String commentPostId;
-
     @JsonProperty("commentContent")
     private String commentContent;
 
     public Comment() {
     }
 
-    public Comment(String commentId, String commentUserId, String commentTweetId, String commentContent) {
+    public Comment(String commentId, String commentUserId, String commentPostId, String commentContent) {
         this.commentId = commentId;
         this.commentUserId = commentUserId;
         this.commentPostId = commentPostId;
@@ -41,11 +40,11 @@ public class Comment {
         this.commentUserId = commentUserId;
     }
 
-    public String getCommentTweetId() {
+    public String getCommentPostId() {
         return commentPostId;
     }
 
-    public void setCommentTweetId(String commentTweetId) {
+    public void setCommentPostId(String commentTweetId) {
         this.commentPostId = commentTweetId;
     }
 
