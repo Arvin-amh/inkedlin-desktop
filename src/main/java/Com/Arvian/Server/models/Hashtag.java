@@ -7,8 +7,8 @@ import java.util.ArrayList;
 public class Hashtag {
     @JsonProperty("HashtagId")
     private String HashtagId;
-    @JsonProperty("HashtagTweetsId")
-    private ArrayList<String> HashtagTweetsId;
+    @JsonProperty("HashtagPostsId")
+    private ArrayList<String> HashtagPostsId;
 
     public String getHashtagId() {
         return HashtagId;
@@ -18,20 +18,20 @@ public class Hashtag {
         HashtagId = hashtagId;
     }
 
-    public ArrayList<String> getTweetsId() {
-        return HashtagTweetsId;
+    public ArrayList<String> getPostsId() {
+        return HashtagPostsId;
     }
 
-    public void setHashtagTweetsId(ArrayList<String> tweetsId) {
-        HashtagTweetsId = tweetsId;
+    public void setHashtagPostsId(ArrayList<String> postsId) {
+        HashtagPostsId = postsId;
     }
-    public void setHashtagTweetsId(String[] tweetsId) {
-        for (String tweetid : tweetsId) {
-            this.HashtagTweetsId.add(tweetid);
+    public void setHashtagPostsId(String[] postsId) {
+        for (String postid : postsId) {
+            this.HashtagPostsId.add(postid);
         }
     }
-    public void setHashtagTweetsId(String tweetsId) {
-        this.HashtagTweetsId.add(tweetsId);
+    public void setHashtagPostsId(String postsId) {
+        this.HashtagPostsId.add(postsId);
     }
 }
 

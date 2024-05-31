@@ -46,7 +46,7 @@ public class Like {
         return "Like{" +
                 "id='" + id + '\'' +
                 ", userId='" + userId + '\'' +
-                ", tweetId='" + postId + '\'' +
+                ", postId='" + postId + '\'' +
                 ", createdAt=" + createdAt +
                 '}';
     }

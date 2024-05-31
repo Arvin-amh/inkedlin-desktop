@@ -44,8 +44,8 @@ public class Comment {
         return commentPostId;
     }
 
-    public void setCommentPostId(String commentTweetId) {
-        this.commentPostId = commentTweetId;
+    public void setCommentPostId(String commentPostId) {
+        this.commentPostId = commentPostId;
     }
 
     public String getCommentContent() {

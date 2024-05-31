@@ -15,28 +15,28 @@ public class LikeController {
         likeDAO = new LikeDAO();
     }
 
-    public void createLike(String userId, String tweetId) throws SQLException {
-        likeDAO.saveLike(userId, tweetId);
+    public void createLike(String userId, String postId) throws SQLException {
+        likeDAO.saveLike(userId, postId);
     }
 
-    public void deleteLike(String userId, String tweetId) throws SQLException {
-        likeDAO.deleteLike(userId, tweetId);
+    public void deleteLike(String userId, String postId) throws SQLException {
+        likeDAO.deleteLike(userId, postId);
     }
 
     public void deleteLikes() throws SQLException {
         likeDAO.deleteLikes();
     }
 
-    public void deleteLikesByTweetId(String tweetId) throws SQLException {
-        likeDAO.deleteLikesByTweetId(tweetId);
+    public void deleteLikesByPostId(String postId) throws SQLException {
+        likeDAO.deleteLikesByPostId(postId);
     }
 
     public void deleteLikesByUserId(String userId) throws SQLException {
         likeDAO.deleteLikesByUserId(userId);
     }
 
-    public int getLikesCount(String tweetId) throws SQLException {
-        return likeDAO.getLikesCount(tweetId);
+    public int getLikesCount(String postId) throws SQLException {
+        return likeDAO.getLikesCount(postId);
     }
 
     public String getLikes() throws SQLException, JsonProcessingException {
@@ -46,8 +46,8 @@ public class LikeController {
         return objectMapper.writeValueAsString(likes);
     }
 
-    public String getLikesByTweetId(String tweetId) throws SQLException, JsonProcessingException {
-        ArrayList<Like> likes = likeDAO.getLikesByTweetId(tweetId);
+    public String getLikesByPostId(String postId) throws SQLException, JsonProcessingException {
+        ArrayList<Like> likes = likeDAO.getLikesByPostId(postId);
         if (likes == null) return null;
         ObjectMapper objectMapper = new ObjectMapper();
         return objectMapper.writeValueAsString(likes);
@@ -60,8 +60,8 @@ public class LikeController {
         return objectMapper.writeValueAsString(likes);
     }
 
-    public boolean isLiked(String userId, String tweetId) throws SQLException {
-        return likeDAO.isLiked(userId, tweetId);
+    public boolean isLiked(String userId, String postId) throws SQLException {
+        return likeDAO.isLiked(userId, postId);
     }
 }
 

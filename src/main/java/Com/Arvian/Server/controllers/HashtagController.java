@@ -16,13 +16,13 @@ public class HashtagController {
     public void createHashtag(String id) throws SQLException {
         Hashtag hashtag = new Hashtag();
         hashtag.setHashtagId(id);
-        hashtag.setHashtagTweetsId(new ArrayList<>());
+        hashtag.setHashtagPostsId(new ArrayList<>());
         hashtagDAO.saveHashtag(hashtag);
     }
-    public void updateHashtag(String id, String[] tweets_id) throws SQLException {
+    public void updateHashtag(String id, String[] posts_id) throws SQLException {
         Hashtag hashtag = new Hashtag();
         hashtag.setHashtagId(id);
-        hashtag.setHashtagTweetsId(tweets_id);
+        hashtag.setHashtagPostsId(posts_id);
         hashtagDAO.updateHashtag(hashtag);
     }
     public void updateHashtag(Hashtag hashtag) throws SQLException {
