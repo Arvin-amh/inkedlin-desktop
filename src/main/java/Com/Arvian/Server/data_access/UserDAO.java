@@ -80,6 +80,28 @@ public class UserDAO {
 
         return null; // User not found
     }
+    public User getUser(String email, String password) throws SQLException {
+        PreparedStatement statement = connection.prepareStatement("SELECT * FROM users WHERE email = ? AND password = ?");
+        statement.setString(1, email);
+        statement.setString(2, password);
+        ResultSet resultSet = statement.executeQuery();
+
+        if (resultSet.next()) {
+            User user = new User();
+            user.setId(resultSet.getString("id"));
+            user.setFirstName(resultSet.getString("first_name"));
+            user.setLastName(resultSet.getString("last_name"));
+            user.setPass(resultSet.getString("password"));
+            user.setCountry(resultSet.getString("country"));
+            user.setAdditionalName(resultSet.getString("additional_name"));
+            user.setPicLoc(resultSet.getString("pic_loc"));
+            user.setProfession(resultSet.getString("profession"));
+            user.setCity(resultSet.getString("city"));
+            return user;
+        }
+
+        return null; // User not found
+    }
 
     public ArrayList<User> getUsers() throws SQLException {
         ArrayList<User> users = new ArrayList<User>();
