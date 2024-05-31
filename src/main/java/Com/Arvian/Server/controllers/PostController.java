@@ -40,6 +40,9 @@ public class PostController {
     public void deletePost(String id) throws SQLException {
         postDAO.deletePost(id);
     }
+    public void deletePosts() throws SQLException {
+        postDAO.deletePosts();
+    }
 
     public String getPosts() throws SQLException, JsonProcessingException {
         ArrayList<Post> posts =  postDAO.getPosts();

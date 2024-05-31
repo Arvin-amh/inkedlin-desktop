@@ -46,7 +46,7 @@ public class HashtagHandler implements HttpHandler {
                 }
                 break;
             }
-            case "get": {
+            case "GET": {
                 String hashtagid = splitedPath[splitedPath.length - 1];
                 try {
                     response = hashtagController.JsonGetHashtag(hashtagid);

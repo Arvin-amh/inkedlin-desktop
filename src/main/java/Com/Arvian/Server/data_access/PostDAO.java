@@ -54,6 +54,10 @@ public class PostDAO {
         statement.setString(1, postId);
         statement.executeUpdate();
     }
+    public void deletePosts() throws SQLException {
+        PreparedStatement statement = connection.prepareStatement("DELETE FROM posts");
+        statement.executeUpdate();
+    }
     public Post getPost(String postId) throws SQLException {
         PreparedStatement statement = connection.prepareStatement("SELECT * FROM posts WHERE post_id = ?");
         statement.setString(1, postId);
