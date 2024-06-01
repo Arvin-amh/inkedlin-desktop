@@ -25,10 +25,10 @@ public class LikeHandler {
         }
     }
 
-    public Object handleGetLikeByTweetId(Request request, Response response) {
-        String tweetId = request.params(":tweetId");
+    public Object handleGetLikeByPostId(Request request, Response response) {
+        String postId = request.params(":postId");
         try {
-            response.body(likeController.getLikesByPostId(tweetId));
+            response.body(likeController.getLikesByPostId(postId));
         } catch (Exception e) {
             response.status(400);
             response.body(e.getMessage());
@@ -53,10 +53,10 @@ public class LikeHandler {
         String token = JwtHandler.getJwtTokenFromHeader(request.headers("Authorization"));
 
         String userId = JwtHandler.getSubjectFromJwt(token);
-        String tweetId = request.params(":tweetId");
+        String postId = request.params(":postId");
 
         try {
-            likeController.createLike(userId, tweetId);
+            likeController.createLike(userId, postId);
         } catch (Exception e) {
             response.status(400);
             response.body(e.getMessage());
@@ -71,10 +71,10 @@ public class LikeHandler {
         String token = JwtHandler.getJwtTokenFromHeader(request.headers("Authorization"));
 
         String userId = JwtHandler.getSubjectFromJwt(token);
-        String tweetId = request.params(":tweetId");
+        String postId = request.params(":postId");
 
         try {
-            likeController.deleteLike(userId, tweetId);
+            likeController.deleteLike(userId, postId);
         } catch (Exception e) {
             response.status(400);
             response.body(e.getMessage());
