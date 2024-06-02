@@ -7,13 +7,10 @@ import java.time.LocalDateTime;
 import java.util.Date;
 
 public class TamasInfo {
-    @JsonProperty("userId")
-    private String userId;
-
-    @JsonProperty("profLink")
-    private  String profLink;
     @JsonProperty("email")
     private String email;
+    @JsonProperty("profLink")
+    private  String profLink;
     @JsonProperty("phoneNumber")
     private String phoneNumber;
     @JsonProperty("phoneType")
@@ -35,7 +32,11 @@ public class TamasInfo {
         this.birthday = birthday;
         Siasat = siasat;
     }
-
+    public TamasInfo(String email, String phoneNumber, String phoneType) {
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.phoneType = phoneType;
+    }
     public String getProfLink() {
         return profLink;
     }
@@ -82,18 +83,6 @@ public class TamasInfo {
 
     public void setBirthday(Date birthday) {
         this.birthday = birthday;
-    }
-
-    public String getId() {
-        return userId;
-    }
-
-    public void setUserId(String userId) {
-        this.userId = userId;
-    }
-
-    public String getUserId() {
-        return userId;
     }
 
     public String getSiasat() {

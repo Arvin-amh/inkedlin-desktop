@@ -1,47 +1,74 @@
 package Com.Arvian.Server.controllers;
-
+import Com.Arvian.Server.data_access.EducationDAO;
+import Com.Arvian.Server.data_access.JobDAO;
+import Com.Arvian.Server.data_access.TamasDAO;
 import Com.Arvian.Server.data_access.UserDAO;
+import Com.Arvian.Server.models.Education;
+import Com.Arvian.Server.models.TamasInfo;
 import Com.Arvian.Server.models.User;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.sql.SQLException;
-import java.util.ArrayList;
 
 public class UserController {
     private final UserDAO userDAO;
-    public boolean checkUserExists(String username, String password) throws SQLException {
-        return userDAO.getUser(username, password) != null;
-    }
-
-    public UserController() throws SQLException {
+    private final EducationDAO educationDAO;
+    private final JobDAO jobDAO;
+    private final TamasDAO tamasDAO;
+    public UserController() throws SQLException{
         userDAO = new UserDAO();
+        educationDAO = new EducationDAO();
+        jobDAO = new JobDAO();
+        tamasDAO = new TamasDAO();
+    }
+    public boolean containUser(String email) throws SQLException{
+        if(email != null){
+            if(userDAO.getUser(email) != null) return true;
+            else return false;
+        }
+        else return false;
+    }
+    public void createUser(String email, String pass, String firstName, String lastName) throws SQLException{
+        User u = new User(email, pass, firstName, lastName);
+        if (containUser(email)) userDAO.updateUser(u);
+        else userDAO.saveUser(u);
+    }
+    public void deleteUser(String email) throws SQLException{
+        User u = new User();
+        u.setId(email);
+        userDAO.deleteUser(u);
+    }
+    public void deleteUsers() throws SQLException {
+        userDAO.deleteUsers();
+    }
+    public void createTamasInfo(String email, String phoneNumber, String phoneType) throws SQLException{
+        TamasInfo t = new TamasInfo(email, phoneNumber, phoneType);
+        if (!containUser(email)) throw new SQLException("User does not exist");//TODO:check this and try to refactor it
+        else{
+            if(tamasDAO.getTamasInfoById(email) == null) tamasDAO.saveTamasInfo(t);
+            else tamasDAO.updateTamasInfo(t);
+        }
+    }
+    public void deleteTamasInfo(String email) throws SQLException{
+        tamasDAO.deleteTamasInfo(email);
     }
 
-    public void createUser(User user) throws SQLException {
-        userDAO.saveUser(user);
+    public void deleteTamasInfos() throws SQLException{
+        tamasDAO.deleteTamasInfos();
     }
 
-    public void updateUser(User user) throws SQLException {
-        userDAO.updateUser(user);
-    }
-
-    public void deleteUser(String userId) throws SQLException {
-        User user = userDAO.getUser(userId);
-        if (user != null) {
-            userDAO.deleteUser(user);
+    public void creatEducation(String email, String schoolName, String fieldName) throws SQLException{
+        Education e = new Education(email, schoolName, fieldName);
+        if (!containUser(email)) throw new SQLException("User does not exist");//TODO:check this and try to refactor it
+        else{
+            if(educationDAO.getEducationById(email) == null) educationDAO.saveEducation(e);
+            else educationDAO.updateEducation(e);
         }
     }
 
-    public String getUsers() throws SQLException, JsonProcessingException {
-        ArrayList<User> users = userDAO.getUsers();
-        ObjectMapper objectMapper = new ObjectMapper();
-        return objectMapper.writeValueAsString(users);
+    public void deleteEducation(String email) throws SQLException{
+        educationDAO.deleteEducation(email);
     }
-
-    public String getUser(String userId) throws SQLException, JsonProcessingException {
-        User user = userDAO.getUser(userId);
-        ObjectMapper objectMapper = new ObjectMapper();
-        return objectMapper.writeValueAsString(user);
+    public void deleteEducations() throws SQLException{
+        educationDAO.deleteEducations();
     }
 }

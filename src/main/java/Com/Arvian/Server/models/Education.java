@@ -42,6 +42,14 @@ public class Education {
         this.ImStudingThis = imStudingThis;
         skills = new ArrayList<String>();
     }
+
+    public Education(String userId, String schoolName, String fieldName) {
+        this.userId = userId;
+        this.schoolName = schoolName;
+        this.fieldName = fieldName;
+        skills = new ArrayList<String>();
+    }
+
     public void addSkill(String s){
         this.skills.add(s);
     }
