@@ -10,6 +10,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class UserController {
     private final UserDAO userDAO;
@@ -45,6 +46,12 @@ public class UserController {
         ObjectMapper objectMapper = new ObjectMapper();
         return objectMapper.writeValueAsString(user);
     }
+    public String getUserById(String id) throws SQLException, JsonProcessingException{
+        User user = userDAO.getUser(id);
+        if (user == null) return null;
+        ObjectMapper objectMapper = new ObjectMapper();
+        return objectMapper.writeValueAsString(user);
+    }
     public void createUser(String email, String pass, String firstName, String lastName) throws SQLException{
         User u = new User(email, pass, firstName, lastName);
         if (containUser(email)) userDAO.updateUser(u);
@@ -57,6 +64,12 @@ public class UserController {
     }
     public void deleteUsers() throws SQLException {
         userDAO.deleteUsers();
+    }
+    public String getUsers() throws SQLException, JsonProcessingException {
+        ArrayList<User> users = userDAO.getUsers();
+        ObjectMapper objectMapper = new ObjectMapper();
+        String response = objectMapper.writeValueAsString(users);
+        return response;
     }
     public void createTamasInfo(String email, String phoneNumber, String phoneType) throws SQLException{
         TamasInfo t = new TamasInfo(email, phoneNumber, phoneType);
@@ -89,4 +102,5 @@ public class UserController {
     public void deleteEducations() throws SQLException{
         educationDAO.deleteEducations();
     }
+
 }
