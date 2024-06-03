@@ -6,6 +6,8 @@ import Com.Arvian.Server.data_access.UserDAO;
 import Com.Arvian.Server.models.Education;
 import Com.Arvian.Server.models.TamasInfo;
 import Com.Arvian.Server.models.User;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.sql.SQLException;
 
@@ -20,12 +22,28 @@ public class UserController {
         jobDAO = new JobDAO();
         tamasDAO = new TamasDAO();
     }
-    public boolean containUser(String email) throws SQLException{
-        if(email != null){
-            if(userDAO.getUser(email) != null) return true;
-            else return false;
+    public boolean containUser (String ID) {
+        if (ID == null) return false;
+        try {
+            return (userDAO.getUser(ID) != null);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
-        else return false;
+    }
+    public boolean containUser (String email, String pass) {
+        if (email == null || pass == null) return false;
+        try {
+            return (userDAO.getUser(email, pass) != null);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public String getUserByIdAndPass(String id, String pass) throws SQLException, JsonProcessingException {
+        User user = userDAO.getUser(id, pass);
+        if (user == null) return null;
+        ObjectMapper objectMapper = new ObjectMapper();
+        return objectMapper.writeValueAsString(user);
     }
     public void createUser(String email, String pass, String firstName, String lastName) throws SQLException{
         User u = new User(email, pass, firstName, lastName);
