@@ -50,7 +50,7 @@ public class TamasDAO {
         statement.executeUpdate();
     }
 
-    public Optional<TamasInfo> getTamasInfoById(String email) throws SQLException {
+    public TamasInfo getTamasInfoById(String email) throws SQLException {
         PreparedStatement statement = connection.prepareStatement("SELECT * FROM tamas WHERE email = ?");
         statement.setString(1, email);
         ResultSet resultSet = statement.executeQuery();
@@ -64,13 +64,13 @@ public class TamasDAO {
             tamasInfo.setAddress(resultSet.getString("Address"));
             tamasInfo.setBirthday(resultSet.getDate("birthday"));
             tamasInfo.setSiasat(resultSet.getString("Siasat"));
-            return Optional.of(tamasInfo);
+            return tamasInfo;
         }
 
-        return Optional.empty(); // TamasInfo not found
+        return null; // TamasInfo not found
     }
 
-    public ArrayList<TamasInfo> getAllTamasInfo() throws SQLException {
+    public ArrayList<TamasInfo> getTamasInfos() throws SQLException {
         ArrayList<TamasInfo> tamasInfos = new ArrayList<>();
         PreparedStatement statement = connection.prepareStatement("SELECT * FROM tamas");
         ResultSet resultSet = statement.executeQuery();
