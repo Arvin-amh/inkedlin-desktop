@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.Date;
 
 public class User {
-    @JsonProperty("id")
+    @JsonProperty("id")//use email as id
     private String id;
     @JsonProperty("pass")
     private String pass;
@@ -45,6 +45,15 @@ public class User {
         this.firstName = firstName;
         this.lastName = lastName;
         this.additionalName = additionalName;
+        jobs = new ArrayList<Job>();
+        edus = new ArrayList<Education>();
+        skills = new ArrayList<String>();
+    }
+    public User(String id, String pass, String firstName, String lastName) {
+        this.id = id;
+        this.pass = pass;
+        this.firstName = firstName;
+        this.lastName = lastName;
         jobs = new ArrayList<Job>();
         edus = new ArrayList<Education>();
         skills = new ArrayList<String>();

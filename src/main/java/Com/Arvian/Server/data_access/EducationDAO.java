@@ -38,6 +38,11 @@ public class EducationDAO {
         statement.executeUpdate();
     }
 
+    public void deleteEducations() throws SQLException{
+        PreparedStatement statement = connection.prepareStatement("DELETE FROM education");
+        statement.executeUpdate();
+    }
+
     public void updateEducation(Education education) throws SQLException {
         PreparedStatement statement = connection.prepareStatement("UPDATE education SET school_name = ?, field_name = ?, begin_edu = ?, end_edu = ?, grade = ?, description = ?, description_anjoman = ?, im_studing_this = ? WHERE id = ?");
         statement.setString(1, education.getSchoolName());
