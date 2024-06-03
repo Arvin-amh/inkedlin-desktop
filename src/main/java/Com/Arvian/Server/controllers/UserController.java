@@ -52,6 +52,18 @@ public class UserController {
         ObjectMapper objectMapper = new ObjectMapper();
         return objectMapper.writeValueAsString(user);
     }
+    public String getTamasInfoById(String id) throws SQLException, JsonProcessingException{
+        User user = userDAO.getUser(id);
+        if (user == null) return null;
+        TamasInfo t = null;
+        try{
+            t = tamasDAO.getTamasInfoById(id);
+        }catch (NullPointerException e){
+            return null;
+        }
+        ObjectMapper objectMapper = new ObjectMapper();
+        return objectMapper.writeValueAsString(t);
+    }
     public void createUser(String email, String pass, String firstName, String lastName) throws SQLException{
         User u = new User(email, pass, firstName, lastName);
         if (containUser(email)) userDAO.updateUser(u);
@@ -85,6 +97,12 @@ public class UserController {
 
     public void deleteTamasInfos() throws SQLException{
         tamasDAO.deleteTamasInfos();
+    }
+    public String getTamasInfos() throws SQLException, JsonProcessingException{
+        ArrayList<TamasInfo> list = tamasDAO.getTamasInfos();
+        ObjectMapper objectMapper = new ObjectMapper();
+        String response = objectMapper.writeValueAsString(list);
+        return response;
     }
 
     public void creatEducation(String email, String schoolName, String fieldName) throws SQLException{
