@@ -64,6 +64,12 @@ public class UserController {
         ObjectMapper objectMapper = new ObjectMapper();
         return objectMapper.writeValueAsString(t);
     }
+    public String getEducations() throws SQLException, JsonProcessingException{
+        ArrayList<Education> list = educationDAO.getAllEducations();
+        ObjectMapper objectMapper = new ObjectMapper();
+        String response = objectMapper.writeValueAsString(list);
+        return response;
+    }
     public void createUser(String email, String pass, String firstName, String lastName) throws SQLException{
         User u = new User(email, pass, firstName, lastName);
         if (containUser(email)) userDAO.updateUser(u);
@@ -120,5 +126,4 @@ public class UserController {
     public void deleteEducations() throws SQLException{
         educationDAO.deleteEducations();
     }
-
 }
