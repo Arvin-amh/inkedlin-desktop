@@ -23,6 +23,7 @@ public class PostController {
         postDAO.savePost(post);
     }
 
+
     public void updatePost(String ownerId, String text, int likesCount, int commentsCount, int sharesCount, int viewsCount) throws SQLException {
         Post post = new Post();
         post.setOwnerId(ownerId);
@@ -80,4 +81,5 @@ public class PostController {
         }
         return false;
     }
+
 }
