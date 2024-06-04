@@ -22,7 +22,16 @@ public class PostController {
         post.setText(text);
         postDAO.savePost(post);
     }
-
+    public String createPost( String ownerId, String text, int likes, int reposts, int replies) throws SQLException {
+        Post post = new Post();
+        post.setOwnerId(ownerId);
+        post.setText(text);
+        post.setLikesCount(likes);
+        post.setCommentsCount(reposts);
+        post.setSharesCount(replies);
+        postDAO.savePost(post);
+        return post.getPostId();
+    }
 
     public void updatePost(String ownerId, String text, int likesCount, int commentsCount, int sharesCount, int viewsCount) throws SQLException {
         Post post = new Post();

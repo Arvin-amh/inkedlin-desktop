@@ -47,7 +47,7 @@ public class PostHandler implements HttpHandler {
                     JSONObject jsonObject = new JSONObject(newPost);
                     String post_id = "";
                     try {
-                        post_id = postController.createPost(jsonObject.getString("writerId"), jsonObject.getString("ownerId"), jsonObject.getString("text"), jsonObject.getString("quotePostId"), toStringArray(jsonObject.getJSONArray("mediaPaths")), jsonObject.getInt("likes"), jsonObject.getInt("reposts"), jsonObject.getInt("replies"));
+                        post_id = postController.createPost(jsonObject.getString("ownerId"), jsonObject.getString("text"), jsonObject.getInt("likes"), jsonObject.getInt("reposts"), jsonObject.getInt("replies"));
                     } catch (SQLException e) {
                         e.printStackTrace();
                     }
