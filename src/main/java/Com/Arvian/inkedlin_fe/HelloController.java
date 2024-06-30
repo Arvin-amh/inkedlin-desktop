@@ -1,4 +1,4 @@
-package com.arvian.inkedlin_fe;
+package Com.Arvian.inkedlin_fe;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

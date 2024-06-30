@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class HelloApplication extends Application {
     private static Stage stge;
@@ -29,34 +30,44 @@ public class HelloApplication extends Application {
         launch();
     }
 
-    public void updateScene(String s){
-        switch (s){
+    public void updateScene(String s) throws IOException {
+        switch (s) {
             case "Login":
-                stg.setScene(LogIn);
+                stge.setScene(LogIn);
                 break;
             case "SignIn":
-                stg.setScene(SignIn);
+                stge.setScene(SignIn);
                 break;
             case "Timeline":
-                stg.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("Timeline.fxml"))).load()));
-
-                case "Post":
-            stg.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("tweet.fxml"))).load()));
-        else if (x == 6)
-            stg.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("search.fxml"))).load()));
-        else if (x == 7)
-            stg.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("direct.fxml"))).load()));
-        else if (x == 8)
-            stg.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("edit_profile.fxml"))).load()));
-        else if (x == 9)
-            stg.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("UserView.fxml"))).load()));
-        else if (x == 10)
-            stg.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("TweetView.fxml"))).load()));
-        else if (x == 11)
-            stg.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("DirectView.fxml"))).load()));
-        else if (x == 12)
-            stg.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("trendPage.fxml"))).load()));
+                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("Timeline.fxml"))).load()));
+                break;
+            case "Post":
+                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("Post.fxml"))).load()));
+                break;
+            case "Search":
+                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("Search.fxml"))).load()));
+                break;
+            case "Direct":
+                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("Direct.fxml"))).load()));
+                break;
+            case "EditProf":
+                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("EditProf.fxml"))).load()));
+                break;
+            case "UserView":
+                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("UserView.fxml"))).load()));
+                break;
+            case "Postview":
+                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("PostView.fxml"))).load()));
+                break;
+            case "DirectView":
+                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("DirectView.fxml"))).load()));
+                break;
+            case "TrendPage":
+                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("TrendPage.fxml"))).load()));
+                break;
             case "FUP":
-                stg.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("FUP.fxml"))).load()));
+                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("FUP.fxml"))).load()));
+                break;
         }
+    }
 }
