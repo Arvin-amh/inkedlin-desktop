@@ -14,7 +14,6 @@ public class HelloApplication extends Application {
     private static Scene LogIn;
     private static Scene SignIn;
     private static User mainUser = new User("Arvian@gamil.com","Kharvian", "Arvian", "Kharvian");
-
     @Override
     public void start(Stage stage) throws IOException {
         stge = stage;
