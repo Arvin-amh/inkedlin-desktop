@@ -17,7 +17,7 @@ public class HelloApplication extends Application {
     public void start(Stage stage) throws IOException {
         stge = stage;
         stage.setResizable(false);
-        LogIn = new Scene((new FXMLLoader(HelloApplication.class.getResource("login.fxml"))).load());
+        LogIn = new Scene((new FXMLLoader(HelloApplication.class.getResource("profile.fxml"))).load());
         //SignIn = new Scene((new FXMLLoader(HelloApplication.class.getResource("Signin.fxml"))).load());
         stage.setTitle("InkedLin");
         stge.setScene(LogIn);
@@ -33,6 +33,9 @@ public class HelloApplication extends Application {
             case "Login":
                 stge.setScene(LogIn);
                 break;
+            case "EditProfile":
+                 stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("editprofile.fxml"))).load()));
+                 break;
 //            case "SignIn":
 //                stge.setScene(SignIn);
 //                break;
