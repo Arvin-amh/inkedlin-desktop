@@ -1,6 +1,5 @@
-package Com.Arvian.client;
+package com.arvian.client ;
 
-import Com.Arvian.server.models.User;
 import com.arvian.client.HelloApplication;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

@@ -1,5 +1,4 @@
-package Com.Arvian.server.models;
-
+package com.arvian.client;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;

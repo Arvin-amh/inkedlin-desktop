@@ -11,6 +11,7 @@ module com.arvian.client {
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
     requires com.fasterxml.jackson.annotation;
+    requires json;
 
     opens com.arvian.client to javafx.fxml;
     exports com.arvian.client;
