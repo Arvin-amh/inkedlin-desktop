@@ -43,6 +43,8 @@ public class SignUpController implements Initializable {
     private Button signup_button;
     @FXML
     private Label warning;
+    @FXML
+    private Label SuccessL;
 
     @Override
     public void initialize(URL a, ResourceBundle r){
@@ -95,15 +97,23 @@ public class SignUpController implements Initializable {
                     connection.setDoOutput(true);
                     connection.getOutputStream().write(postDataBytes);
 
-                    Reader in = new BufferedReader(new InputStreamReader(connection.getInputStream()));
+                    in = new BufferedReader(new InputStreamReader(connection.getInputStream()));
                     StringBuilder sb = new StringBuilder();
                     for (int c; (c = in.read()) > 0; )
                         sb.append((char) c);
                     response = sb.toString();
 
                     if (response.equals("this is done!")) {
-                        Clear();
-                        GreenLabel.setText("Register completed");
+                        email.setText("");
+                        name.setText("");
+                        familyname.setText("");
+                        pass.setText("");
+                        confirm_pass.setText("");
+                        warning.setText("");
+                        SuccessL.setText("");
+                        //SuccessL.setText("Register completed");
+                        HelloApplication tmp = new HelloApplication();
+                        tmp.updateScene("EditProfile");
                     } else
                         warning.setText("Server error");
 
