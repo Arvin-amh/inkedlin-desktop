@@ -1,4 +1,4 @@
-package Com.Arvian.inkedlin_fe;
+package Com.Arvian.client;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
