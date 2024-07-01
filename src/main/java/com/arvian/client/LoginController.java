@@ -1,6 +1,7 @@
 package Com.Arvian.client;
 
 import Com.Arvian.server.models.User;
+import com.arvian.client.HelloApplication;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
