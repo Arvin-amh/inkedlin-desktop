@@ -1,4 +1,4 @@
-package Com.Arvian.inkedlin_fe;
+package Com.Arvian.client;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

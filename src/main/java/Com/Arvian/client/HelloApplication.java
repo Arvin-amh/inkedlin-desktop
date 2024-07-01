@@ -1,4 +1,4 @@
-package Com.Arvian.inkedlin_fe;
+package Com.Arvian.client;
 
 import Com.Arvian.server.models.User;
 import javafx.application.Application;
@@ -7,7 +7,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.sql.SQLException;
 
 public class HelloApplication extends Application {
     private static Stage stge;
