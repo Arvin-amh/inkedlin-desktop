@@ -20,7 +20,7 @@
 
 <TabPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <tabs>
-      <Tab closable="false" text="Introduction">
+      <Tab fx:id="introduction_tab" closable="false" text="Introduction">
          <content>
             <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="536.0" prefWidth="682.0">
                <center>
@@ -30,12 +30,12 @@
                            <children>
                               <VBox prefHeight="200.0" prefWidth="100.0">
                                  <children>
-                                    <ImageView fitHeight="164.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fx:id="profile_image" fitHeight="164.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
                                           <Image url="@pic/icons8-profile-96.png" />
                                        </image>
                                     </ImageView>
-                                    <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="165.0" text="Upload Profile Picture" />
+                                    <Button fx:id="upload_profile" mnemonicParsing="false" prefHeight="26.0" prefWidth="165.0" text="Upload Profile Picture" />
                                     <Label alignment="CENTER" prefHeight="17.0" prefWidth="166.0" text="max : 400*400 pixel and 1 Mg">
                                        <font>
                                           <Font size="10.0" />
@@ -74,9 +74,9 @@
                                           <Font name="Cambay Devanagari Bold" size="17.0" />
                                        </font>
                                     </Label>
-                                    <TextField promptText="max 20 character" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                    <TextField layoutX="223.0" layoutY="9.0" promptText="max 40 character" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                    <TextField layoutX="223.0" layoutY="34.0" promptText="max 40 character" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <TextField fx:id="name" promptText="max 20 character" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <TextField fx:id="family_name" layoutX="223.0" layoutY="9.0" promptText="max 40 character" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <TextField fx:id="additional_name" layoutX="223.0" layoutY="34.0" promptText="max 40 character" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                     <Label alignment="CENTER" prefHeight="17.0" prefWidth="444.0" text="INTRO" textAlignment="CENTER" GridPane.columnIndex="1">
                                        <font>
                                           <Font name="Cambay Devanagari Bold" size="15.0" />
@@ -87,7 +87,7 @@
                                           <Font name="Cambay Devanagari Bold" size="17.0" />
                                        </font>
                                     </Label>
-                                    <TextField layoutX="131.0" layoutY="218.0" prefHeight="61.0" prefWidth="397.0" promptText="max 220 character" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <TextField fx:id="Hwadline" layoutX="131.0" layoutY="218.0" prefHeight="61.0" prefWidth="397.0" promptText="max 220 character" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                                     <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="219.0" prefHeight="17.0" prefWidth="154.0" text="Location " GridPane.rowIndex="5">
                                        <font>
                                           <Font name="Cambay Devanagari Bold" size="17.0" />
@@ -95,13 +95,13 @@
                                     </Label>
                                     <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
                                        <children>
-                                          <MenuButton mnemonicParsing="false" prefHeight="26.0" prefWidth="172.0" text="Country">
+                                          <MenuButton fx:id="country" mnemonicParsing="false" prefHeight="26.0" prefWidth="172.0" text="Country">
                                             <items>
                                               <MenuItem mnemonicParsing="false" text="Action 1" />
                                               <MenuItem mnemonicParsing="false" text="Action 2" />
                                             </items>
                                           </MenuButton>
-                                          <MenuButton layoutX="10.0" layoutY="26.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="181.0" text="City">
+                                          <MenuButton fx:id="city" layoutX="10.0" layoutY="26.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="181.0" text="City">
                                              <items>
                                                 <MenuItem mnemonicParsing="false" text="Action 1" />
                                                 <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -114,7 +114,7 @@
                                           <Font name="Cambay Devanagari Bold" size="17.0" />
                                        </font>
                                     </Label>
-                                    <TextField layoutX="131.0" layoutY="161.0" promptText="max 60 character" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                    <TextField fx:id="job" layoutX="131.0" layoutY="161.0" promptText="max 60 character" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                                  </children>
                               </GridPane>
                            </children>
@@ -125,12 +125,12 @@
             </BorderPane>
          </content>
       </Tab>
-      <Tab closable="false" text="Experiences">
+      <Tab fx:id="expriences_tab" closable="false" text="Experiences">
         <content>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
         </content>
       </Tab>
-      <Tab closable="false" text="education">
+      <Tab fx:id="education_tab" closable="false" text="education">
          <content>
             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
          </content>
