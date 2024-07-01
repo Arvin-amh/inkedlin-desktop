@@ -12,8 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="536.0" prefWidth="682.0" style="-fx-background-color: #ADD8E6;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="536.0" prefWidth="682.0" style="-fx-background-color: #ADD8E6;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.arvian.client.profileController">
    <top>
       <VBox prefHeight="243.0" prefWidth="682.0" BorderPane.alignment="CENTER">
          <children>
@@ -33,7 +32,7 @@
                         <Font name="Cambay Devanagari Bold" size="25.0" />
                      </font>
                   </Label>
-                  <Button fx:id="edit_profile" layoutX="240.0" layoutY="78.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="202.0" style="-fx-background-color: #00008B;" text="Edit Profile" textFill="WHITE">
+                  <Button fx:id="edit_profile" layoutX="240.0" layoutY="78.0" mnemonicParsing="false" onAction="#setEdit_profile" prefHeight="26.0" prefWidth="202.0" style="-fx-background-color: #00008B;" text="Edit Profile" textFill="WHITE">
                      <font>
                         <Font name="Cambay Devanagari Bold" size="13.0" />
                      </font>
@@ -56,7 +55,7 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Button fx:id="following_button" alignment="CENTER" layoutX="10.0" layoutY="99.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="136.0" style="-fx-background-color: #00008B;" text="Following" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Button fx:id="following_button" alignment="CENTER" layoutX="10.0" layoutY="99.0" mnemonicParsing="false" onAction="#setFollowing_button" prefHeight="26.0" prefWidth="136.0" style="-fx-background-color: #00008B;" text="Following" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                   <Label fx:id="followers_count" alignment="CENTER" prefHeight="42.0" prefWidth="145.0" text="223">
                      <font>
                         <Font name="Cambay Devanagari Bold" size="30.0" />
@@ -67,7 +66,7 @@
                         <Font name="Cambay Devanagari Bold" size="30.0" />
                      </font>
                   </Label>
-                  <Button fx:id="followers_button" alignment="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="136.0" style="-fx-background-color: #00008B;" text="Followers" textFill="WHITE" GridPane.rowIndex="1" />
+                  <Button fx:id="followers_button" alignment="CENTER" mnemonicParsing="false" onAction="#setFollowers_button" prefHeight="26.0" prefWidth="136.0" style="-fx-background-color: #00008B;" text="Followers" textFill="WHITE" GridPane.rowIndex="1" />
                </children>
             </GridPane>
          </children>
