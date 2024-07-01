@@ -1,6 +1,7 @@
 package com.arvian.client;
 
 import com.arvian.client.User;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
