@@ -42,8 +42,16 @@ public class profileController implements Initializable {
     private User user;
     @Override
     public void initialize(URL a, ResourceBundle r){
-        NumFollowers();
-        NumFollowing();
+        try {
+            NumFollowers();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        try {
+            NumFollowing();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         user = HelloApplication.mainUser;
         setProfileName();
         setProfileImage();
