@@ -1,6 +1,7 @@
-package com.arvian.client ;
+package com.arvian.client;
 
 import com.arvian.client.HelloApplication;
+import com.arvian.client.User;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -78,7 +79,8 @@ public class LoginController{
                 response = response2.toString();
                 JSONObject obj = new JSONObject(response);
                 User user = new User(obj.getString("id"), obj.getString("pass"), obj.getString("email"),
-                        obj.getString("firstName"), obj.getString("lastName"), obj.getString("addiotionalName"));
+                        obj.getString("firstName"), obj.getString("lastName"),
+                        obj.getString("addiotionalName"), obj.getString("header"));
                 HelloApplication.mainUser = user;
                 email.setText("");
                 pass.setText("");
