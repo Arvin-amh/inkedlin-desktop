@@ -11,7 +11,7 @@ public class HelloApplication extends Application {
     private static Stage stge;
     private static Scene LogIn;
     private static Scene SignIn;
-    public static User mainUser = new User("Arvian@gamil.com","Kharvian", "Arvian", "Kharvian");
+    public static User mainUser = new User("Arvian@gamil.com","Kharvian", "43", "Kharvian");
     public static String token = System.getenv().getOrDefault("INKEDLIN_CLIENT_TOKEN", "");
     @Override
     public void start(Stage stage) throws IOException {
