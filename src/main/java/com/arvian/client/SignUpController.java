@@ -113,7 +113,7 @@ public class SignUpController implements Initializable {
                         SuccessL.setText("");
                         //SuccessL.setText("Register completed");
                         HelloApplication tmp = new HelloApplication();
-                        tmp.updateScene("EditProfile");
+                        tmp.updateScene("Login");
                     } else
                         warning.setText("Server error");
 
