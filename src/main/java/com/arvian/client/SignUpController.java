@@ -103,7 +103,7 @@ public class SignUpController implements Initializable {
                         sb.append((char) c);
                     response = sb.toString();
 
-                    if (response.equals("this is done!")) {
+                    if (response.equals("Done")) {
                         email.setText("");
                         name.setText("");
                         familyname.setText("");
