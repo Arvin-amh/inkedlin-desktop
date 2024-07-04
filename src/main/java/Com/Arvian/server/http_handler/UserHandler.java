@@ -71,6 +71,7 @@ public class UserHandler implements HttpHandler {
                 } else if (!splittedPath[2].equals(JwtHandler.ExtractUserAuth.extract(exchange))) {
                     response = "permission-denied";
                 } else {
+<<<<<<< HEAD
                     reqBody = exchange.getRequestBody();
                     reader = new BufferedReader(new InputStreamReader(reqBody));
                     body = new StringBuilder();
@@ -89,6 +90,8 @@ public class UserHandler implements HttpHandler {
                         e.printStackTrace();
                     }
                     Files.createDirectories(Paths.get("src/main/resources/" + jsonObject.getString("id")));
+=======
+>>>>>>> parent of 336c7e9 (comit)
                     response = "Done";
                 }
                 break;

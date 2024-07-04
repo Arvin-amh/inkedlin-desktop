@@ -8,7 +8,6 @@ import org.json.JSONObject;
 
 import java.io.*;
 import java.sql.SQLException;
-import java.util.Date;
 
 public class TamasHandler implements HttpHandler {
     @Override
@@ -73,21 +72,6 @@ public class TamasHandler implements HttpHandler {
                 } else if (!splittedPath[2].equals(JwtHandler.ExtractUserAuth.extract(exchange))) {
                     response = "permission-denied";
                 } else {
-                    requestBody = exchange.getRequestBody();
-                    reader = new BufferedReader(new InputStreamReader(requestBody));
-                    body = new StringBuilder();
-                    while ((line = reader.readLine()) != null) {
-                        body.append(line);
-                    }
-                    requestBody.close();
-                    newTamasInfo = body.toString();
-                    jsonObject = new JSONObject(newTamasInfo);
-                    try {
-                        userController.updateTamasInfo(jsonObject.getString("profLink"),jsonObject.getString("email"), jsonObject.getString("phoneNumber"), jsonObject.getString("PhoneType"),
-                                jsonObject.getString("Address"), new Date(jsonObject.getLong("birthday")), jsonObject.getString("siasat"));
-                    } catch (SQLException e) {
-                        throw new RuntimeException(e);
-                    }
                     response = "Done";
                 }
             case "DELETE":
