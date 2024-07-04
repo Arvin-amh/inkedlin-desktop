@@ -9,7 +9,7 @@ import java.io.IOException;
 
 public class HelloApplication extends Application {
     private static Stage stge;
-    private static Scene LogIn;
+    private static Scene LogIn, SignUp;
     public static User mainUser = new User("Arvian@gamil.com","Kharvian", "43", "Kharvian");
     public static String token = System.getenv().getOrDefault("INKEDLIN_CLIENT_TOKEN", "");
     @Override
@@ -17,7 +17,7 @@ public class HelloApplication extends Application {
         stge = stage;
         stage.setResizable(false);
         LogIn = new Scene((new FXMLLoader(HelloApplication.class.getResource("login.fxml"))).load());
-        //SignUp = new Scene((new FXMLLoader(HelloApplication.class.getResource("signup.fxml"))).load());
+        SignUp = new Scene((new FXMLLoader(HelloApplication.class.getResource("signup.fxml"))).load());
         stage.setTitle("InkedLin");
         stge.setScene(LogIn);
         stage.show();

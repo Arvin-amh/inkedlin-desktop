@@ -47,7 +47,7 @@ public class LoginController{
         else if(pass.getText().length() == 0)
             warning.setText("password field is empty!");
         try{
-            URL url = new URL("http://localhost:5432/sessions/" + email.getText() +
+            URL url = new URL("http://localhost:5432/meet/" + email.getText() +
                     "/" + pass.getText());
             HttpURLConnection connection = ((HttpURLConnection) url.openConnection());
             connection.setRequestMethod("GET");
