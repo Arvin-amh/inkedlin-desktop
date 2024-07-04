@@ -56,4 +56,13 @@ public class FollowController {
         String response = objectMapper.writeValueAsString(followings);
         return response;
     }
+    public  boolean checkFollow(String follower, String followed) {
+        try {
+            Follow follow = new Follow(follower, followed);
+            return followDAO.checkFollow(follow);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+    }
 }

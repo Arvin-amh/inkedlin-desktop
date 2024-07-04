@@ -79,10 +79,10 @@ public class FollowDAO {
     }
 
 
-    public boolean isFollowing(String followerId, String followedId) throws SQLException {
+    public boolean checkFollow(Follow follow) throws SQLException {
         PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM follows WHERE follower = ? AND followed = ?");
-        preparedStatement.setString(1, followerId);
-        preparedStatement.setString(2, followedId);
+        preparedStatement.setString(1, follow.getFollower());
+        preparedStatement.setString(2, follow.getFollowed());
         ResultSet resultSet = preparedStatement.executeQuery();
         boolean isFollowing = resultSet.next();
         return isFollowing;
