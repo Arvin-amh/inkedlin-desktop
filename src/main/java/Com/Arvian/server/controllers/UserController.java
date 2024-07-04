@@ -72,7 +72,8 @@ public class UserController {
         return response;
     }
     public void createUser(String email, String pass, String firstName, String lastName) throws SQLException{
-        User u = new User(email, pass, firstName, lastName);
+        User u = new User(email, pass, firstName, lastName , "null", "null", "null", "null", "null", "null");
+        //User u = new User(email, pass, firstName, lastName);
         if (containUser(email)) userDAO.updateUser(u);
         else userDAO.saveUser(u);
     }
