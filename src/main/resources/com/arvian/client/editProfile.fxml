@@ -115,7 +115,7 @@
                                        </font>
                                     </Label>
                                     <TextField fx:id="job" layoutX="131.0" layoutY="161.0" promptText="max 60 character" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                                    <DialogPane fx:id="Hwadline" contentText="max 220 character" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <DialogPane fx:id="Hwadline" headerText="max 220 character" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                                  </children>
                               </GridPane>
                            </children>

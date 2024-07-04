@@ -22,7 +22,7 @@ public class PostController {
                     res += ", ";
             }
             imgs = f;
-            selectFileLabel.setText(res);
+            //selectFileLabel.setText(res);
         }
     }
 }

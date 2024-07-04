@@ -65,7 +65,7 @@ public class LoginController{
                 warning.setText(response);
             }else {
                 HelloApplication m = new HelloApplication();
-                url = new URL("http://localhost:8080/users/" + email.getText());
+                url = new URL("http://localhost:5432/users/" + email.getText());
                 connection = (HttpURLConnection) url.openConnection();
                 connection.setRequestMethod("GET");
                 responseCode = connection.getResponseCode();

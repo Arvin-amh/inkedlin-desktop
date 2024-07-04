@@ -33,9 +33,9 @@ public class HelloApplication extends Application {
             case "Login":
                 stge.setScene(LogIn);
                 break;
-            case "EditProfile":
-                 stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("editprofile.fxml"))).load()));
-                 break;
+//            case "EditProfile":
+//                 stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("editprofile.fxml"))).load()));
+//                 break;
 //            case "SignIn":
 //                stge.setScene(SignIn);
 //                break;

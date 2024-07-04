@@ -11,7 +11,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="459.0" prefWidth="564.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <top>
       <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
@@ -30,7 +29,7 @@
          <children>
             <ImageView fx:id="image" fitHeight="192.0" fitWidth="176.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../../../../../../../../Downloads/—Pngtree—a%20man%20at%20work_4463549.png" />
+                  <Image url="@pic/4463549.png" />
                </image>
             </ImageView>
             <TextArea fx:id="text" prefHeight="119.0" prefWidth="564.0" promptText="here is data" />
