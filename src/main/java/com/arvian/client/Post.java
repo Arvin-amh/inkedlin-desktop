@@ -42,6 +42,16 @@ public class Post {
         this.createdAt = createdAt;
         this.pospicLoc = pospicLoc;
     }
+    public Post(String postId, String ownerId, String text, Date createdAt) {
+        this.postId = postId;
+        this.ownerId = ownerId;
+        this.text = text;
+        this.createdAt = createdAt;
+        likesCount = 0;
+        commentsCount = 0;
+        sharesCount = 0;
+        viewsCount = 0;
+    }
 
     public Post() {
 
