@@ -12,7 +12,6 @@ public class DBHandler {
     private static Connection connection;
 
     private DBHandler() {
-        // Private constructor to prevent instantiation
     }
 
     public static Connection getConnection() throws SQLException {

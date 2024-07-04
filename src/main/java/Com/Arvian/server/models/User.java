@@ -38,12 +38,16 @@ public class User {
     @JsonProperty("skills")//TODO : check json for arraylists
     private ArrayList<String> skills;
 
-    public User(String id, String pass, String email, String firstName, String lastName, String additionalName) {
+    @JsonProperty("header")
+    private String header;
+
+    public User(String id, String pass, String email, String firstName, String lastName, String additionalName, String header) {
         this.id = id;
         this.pass = pass;
         this.firstName = firstName;
         this.lastName = lastName;
         this.additionalName = additionalName;
+        this.header = header;
         jobs = new ArrayList<Job>();
         edus = new ArrayList<Education>();
         skills = new ArrayList<String>();

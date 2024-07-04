@@ -13,7 +13,7 @@ import java.sql.SQLException;
 
 public class FollowHandler implements HttpHandler {
     @Override
-    public void handle(HttpExchange exchange) throws IOException {
+    public void handle(HttpExchange exchange) throws IOException{
         FollowController followController = null;
         try {
             followController = new FollowController();
@@ -69,6 +69,12 @@ public class FollowHandler implements HttpHandler {
                 } else if (!splittedPath[2].equals(JwtHandler.ExtractUserAuth.extract(exchange))) {
                     response = "permission-denied";
                 } else {
+                    try {
+                        followController.saveFollow(splittedPath[2], splittedPath[3]);
+                    } catch (SQLException e) {
+                        e.printStackTrace();
+                        throw new RuntimeException(e);
+                    }
                     response = "Done";
                 }
                 break;
@@ -83,8 +89,9 @@ public class FollowHandler implements HttpHandler {
                         }
                         response = "Done";
                     } else response = "invalid-voroodi";
-                } else if (!userController.containUser(splittedPath[2]) || !userController.containUser(splittedPath[3])) {
-                    response = "user-not-found";
+                } else if (!userController.containUser(splittedPath[2]) || !userController.containUser(splittedPath[3])
+                            || !followController.checkFollow(splittedPath[2], splittedPath[3])) {
+                    response = "request is invalid!";
                 } else if (!splittedPath[2].equals(JwtHandler.ExtractUserAuth.extract(exchange))) {
                     response = "permission-denied";
                 } else {
