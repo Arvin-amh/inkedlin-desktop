@@ -12,10 +12,12 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.net.ConnectException;
 import java.net.HttpURLConnection;
+import java.net.SocketException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -59,10 +61,11 @@ public class SignUpController implements Initializable {
         else if((pass.getText().length() < 6) || !(pass.getText().equals(confirm_pass.getText())))
             warning.setText(("password is invalid!"));
         else{
-            try{
-                URL url = new URL("http://localhost:8081/users");
+            try {
+                URL url = new URL("http://localhost:8080/users");
                 HttpURLConnection connection = (HttpURLConnection) url.openConnection();
                 connection.setRequestMethod("GET");
+
                 BufferedReader in = new BufferedReader(new InputStreamReader(connection.getInputStream()));
                 String inputline;
                 StringBuffer response1 = new StringBuffer();
@@ -74,19 +77,19 @@ public class SignUpController implements Initializable {
                 JSONArray jsonObject = new JSONArray(response);
                 String[] users = toStringArray(jsonObject);
                 boolean repeated = false;
-                for (String t: users) {
+                for (String t : users) {
                     JSONObject obj = new JSONObject(t);
-                    User user = new User(obj.getString("id"), obj.getString("pass"),obj.getString("firstName"),obj.getString("lastName"));
+                    User user = new User(obj.getString("id"), obj.getString("pass"), obj.getString("firstName"), obj.getString("lastName"));
                     if (user.getId().equals(email.getText()) && email.getText().length() != 0) {
                         repeated = true;
                         break;
                     }
                 }
-                if(repeated){
+                if (repeated) {
                     warning.setText("this Email already exists!");
-                }else{
-                    User user = new User(email.getText(),pass.getText(), name.getText(),familyname.getText());
-                    url = new URL("http://localhost:8081/users");
+                } else {
+                    User user = new User(email.getText(), pass.getText(), name.getText(), familyname.getText());
+                    url = new URL("http://localhost:8080/users");
                     connection = (HttpURLConnection) url.openConnection();
                     ObjectMapper objectMapper = new ObjectMapper();
                     String json = objectMapper.writeValueAsString(user);
@@ -101,7 +104,6 @@ public class SignUpController implements Initializable {
                     StringBuilder sb = new StringBuilder();
                     for (int c; (c = in.read()) > 0; )
                         sb.append((char) c);
-                    warning.setText("kir");
                     response = sb.toString();
 
 
@@ -112,15 +114,15 @@ public class SignUpController implements Initializable {
                         pass.setText("");
                         confirm_pass.setText("");
                         warning.setText("");
-                        //SuccessL.setText("");
-                        //SuccessL.setText("Register completed");
                         HelloApplication tmp = new HelloApplication();
                         tmp.updateScene("Login");
                     } else
                         warning.setText("Server error");
 
                 }
-            }catch (ConnectException e){
+            }catch (SocketException b) {
+                warning.setText("Client and Server are not connected");
+            }catch (IOException e){
                 warning.setText("Connection failed!");
             }
         }
