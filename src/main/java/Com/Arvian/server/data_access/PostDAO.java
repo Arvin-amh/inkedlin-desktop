@@ -70,8 +70,8 @@ public class PostDAO {
             int viewsCount = resultSet.getInt("views_count");
             Timestamp timestamp = resultSet.getTimestamp("created_at");
             Date createdAt = new Date(timestamp.getTime());
-
-            return new Post(postId, ownerId, text, likesCount, commentsCount, sharesCount, viewsCount, createdAt);
+            String postPicLoc = resultSet.getString("postPicLoc");
+            return new Post(postId, ownerId, text, likesCount, commentsCount, sharesCount, viewsCount, createdAt, postPicLoc);
         }
         return null;
     }
@@ -90,8 +90,9 @@ public class PostDAO {
             int viewsCount = resultSet.getInt("views_count");
             Timestamp timestamp = resultSet.getTimestamp("created_at");
             Date createdAt = new Date(timestamp.getTime());
+            String postPicLoc = resultSet.getString("postPicLoc");
 
-            posts.add(new Post(postId, ownerId, text, likesCount, commentsCount, sharesCount, viewsCount, createdAt));
+            posts.add(new Post(postId, ownerId, text, likesCount, commentsCount, sharesCount, viewsCount, createdAt, postPicLoc));
         }
         return posts;
     }
@@ -110,8 +111,9 @@ public class PostDAO {
             int viewsCount = resultSet.getInt("views_count");
             Timestamp timestamp = resultSet.getTimestamp("created_at");
             Date createdAt = new Date(timestamp.getTime());
+            String postPicLoc = resultSet.getString("postPicLoc");
 
-            posts.add(new Post(postId, ownerId, text, likesCount, commentsCount, sharesCount, viewsCount, createdAt));
+            posts.add(new Post(postId, ownerId, text, likesCount, commentsCount, sharesCount, viewsCount, createdAt, postPicLoc));
         }
         return posts;
     }

@@ -7,6 +7,8 @@ import java.util.Date;
 public class Post {
     @JsonProperty("postId")
     private String postId;
+    @JsonProperty("postPicLoc")
+    private String pospicLoc;
 
     @JsonProperty("ownerId")
     private String ownerId;
@@ -29,7 +31,7 @@ public class Post {
     @JsonProperty("createdAt")
     private Date createdAt;
 
-    public Post(String postId, String ownerId, String text, int likesCount, int commentsCount, int sharesCount, int viewsCount, Date createdAt) {
+    public Post(String postId, String ownerId, String text, int likesCount, int commentsCount, int sharesCount, int viewsCount, Date createdAt, String pospicLoc) {
         this.postId = postId;
         this.ownerId = ownerId;
         this.text = text;
@@ -38,6 +40,7 @@ public class Post {
         this.sharesCount = sharesCount;
         this.viewsCount = viewsCount;
         this.createdAt = createdAt;
+        this.pospicLoc = pospicLoc;
     }
 
     public Post() {
@@ -122,5 +125,13 @@ public class Post {
 
     public void setCreatedAt(Date createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public String getPospicLoc() {
+        return pospicLoc;
+    }
+
+    public void setPospicLoc(String pospicLoc) {
+        this.pospicLoc = pospicLoc;
     }
 }
