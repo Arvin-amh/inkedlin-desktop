@@ -10,15 +10,14 @@ import java.io.IOException;
 public class HelloApplication extends Application {
     private static Stage stge;
     private static Scene LogIn;
-    private static Scene SignIn;
     public static User mainUser = new User("Arvian@gamil.com","Kharvian", "43", "Kharvian");
     public static String token = System.getenv().getOrDefault("INKEDLIN_CLIENT_TOKEN", "");
     @Override
     public void start(Stage stage) throws IOException {
         stge = stage;
         stage.setResizable(false);
-        LogIn = new Scene((new FXMLLoader(HelloApplication.class.getResource("profile.fxml"))).load());
-        //SignIn = new Scene((new FXMLLoader(HelloApplication.class.getResource("Signin.fxml"))).load());
+        LogIn = new Scene((new FXMLLoader(HelloApplication.class.getResource("login.fxml"))).load());
+        //SignUp = new Scene((new FXMLLoader(HelloApplication.class.getResource("signup.fxml"))).load());
         stage.setTitle("InkedLin");
         stge.setScene(LogIn);
         stage.show();
@@ -33,12 +32,12 @@ public class HelloApplication extends Application {
             case "Login":
                 stge.setScene(LogIn);
                 break;
+            case "SignUp":
+                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("signup.fxml"))).load()));
+                break;
 //            case "EditProfile":
 //                 stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("editprofile.fxml"))).load()));
 //                 break;
-//            case "SignIn":
-//                stge.setScene(SignIn);
-//                break;
 //            case "Timeline":
 //                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("Timeline.fxml"))).load()));
 //                break;

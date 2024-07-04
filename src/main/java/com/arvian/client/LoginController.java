@@ -38,7 +38,7 @@ public class LoginController{
         email.setText("");
         pass.setText("");
         warning.setText("");
-        tmp.updateScene("SignIn");
+        tmp.updateScene("SignUp");
     }
 
     public void setLogin(ActionEvent actionEvent) throws Exception{
