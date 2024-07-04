@@ -11,7 +11,7 @@ public class Server {
     public static void main(String[] args) {
         try {
             Files.createDirectories(Paths.get("src/main/java/Com/Arvian/server/data"));
-            HttpServer server = HttpServer.create(new InetSocketAddress(3306), 0);
+            HttpServer server = HttpServer.create(new InetSocketAddress(8081), 0);
             server.createContext("/users", new UserHandler());
             server.createContext("/follows", new FollowHandler());
             server.createContext("/hashtag", new HashtagHandler());
