@@ -13,12 +13,12 @@ public class UserDAO {
     }
 
     public void createUserTable() throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("CREATE TABLE IF NOT EXISTS users (id VARCHAR(36) PRIMARY KEY, first_name VARCHAR(255), last_name VARCHAR(255), password VARCHAR(255), country VARCHAR(255), additional_name VARCHAR(255), pic_loc VARCHAR(255), profession VARCHAR(255), city VARCHAR(255))");
+        PreparedStatement statement = connection.prepareStatement("CREATE TABLE IF NOT EXISTS users (id VARCHAR(36) PRIMARY KEY, first_name VARCHAR(255), last_name VARCHAR(255), password VARCHAR(255), country VARCHAR(255), additional_name VARCHAR(255), pic_loc VARCHAR(255), profession VARCHAR(255), city VARCHAR(255), header VARCHAR(255))");
         statement.executeUpdate();
     }
 
     public void saveUser(User user) throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("INSERT INTO users (id, first_name, last_name, password, country, additional_name, pic_loc, profession, city) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        PreparedStatement statement = connection.prepareStatement("INSERT INTO users (id, first_name, last_name, password, country, additional_name, pic_loc, profession, city, header) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
         statement.setString(1, user.getId());
         statement.setString(2, user.getFirstName());
         statement.setString(3, user.getLastName());
@@ -28,6 +28,7 @@ public class UserDAO {
         statement.setString(7, user.getPicLoc());
         statement.setString(8, user.getProfession());
         statement.setString(9, user.getCity());
+        statement.setString(10, user.getHeader());
         statement.executeUpdate();
     }
 
@@ -43,7 +44,7 @@ public class UserDAO {
     }
 
     public void updateUser(User user) throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("UPDATE users SET first_name = ?, last_name = ?, password = ?, country = ?, additional_name = ?, pic_loc = ?, profession = ?, city = ? WHERE id = ?");
+        PreparedStatement statement = connection.prepareStatement("UPDATE users SET first_name = ?, last_name = ?, password = ?, country = ?, additional_name = ?, pic_loc = ?, profession = ?, city = ?, header = ? WHERE id = ?");
         statement.setString(1, user.getFirstName());
         statement.setString(2, user.getLastName());
         statement.setString(3, user.getPass());
@@ -52,8 +53,8 @@ public class UserDAO {
         statement.setString(6, user.getPicLoc());
         statement.setString(7, user.getProfession());
         statement.setString(8, user.getCity());
-        statement.setString(9, user.getId());
-
+        statement.setString(9, user.getHeader());
+        statement.setString(10, user.getId());
         statement.executeUpdate();
     }
 
@@ -73,6 +74,7 @@ public class UserDAO {
             user.setPicLoc(resultSet.getString("pic_loc"));
             user.setProfession(resultSet.getString("profession"));
             user.setCity(resultSet.getString("city"));
+            user.setHeader(resultSet.getString("header"));
             return user;
         }
 
@@ -95,6 +97,7 @@ public class UserDAO {
             user.setPicLoc(resultSet.getString("pic_loc"));
             user.setProfession(resultSet.getString("profession"));
             user.setCity(resultSet.getString("city"));
+            user.setHeader(resultSet.getString("header"));
             return user;
         }
 
@@ -116,6 +119,7 @@ public class UserDAO {
             user.setPicLoc(resultSet.getString("pic_loc"));
             user.setProfession(resultSet.getString("profession"));
             user.setCity(resultSet.getString("city"));
+            user.setHeader(resultSet.getString("header"));
             users.add(user);
         }
 

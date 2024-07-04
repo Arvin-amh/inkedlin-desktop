@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 
 public class UserController {
     private final UserDAO userDAO;
@@ -125,5 +126,13 @@ public class UserController {
     }
     public void deleteEducations() throws SQLException{
         educationDAO.deleteEducations();
+    }
+    public void updateUser(String id, String pass, String firstName, String lastName, String additionalName, String picLoc, String country, String city, String profession, String header) throws SQLException{
+        User user = new User(id, pass, firstName, lastName, additionalName, picLoc, country, city, profession, header);
+        userDAO.updateUser(user);
+    }
+    public void updateTamasInfo(String profLink, String email, String phoneNumber, String phoneType, String address, Date birthday, String siasat) throws SQLException{
+        TamasInfo t = new TamasInfo(profLink, email, phoneNumber, phoneType, address, birthday, siasat);
+        tamasDAO.updateTamasInfo(t);
     }
 }

@@ -71,6 +71,24 @@ public class UserHandler implements HttpHandler {
                 } else if (!splittedPath[2].equals(JwtHandler.ExtractUserAuth.extract(exchange))) {
                     response = "permission-denied";
                 } else {
+                    reqBody = exchange.getRequestBody();
+                    reader = new BufferedReader(new InputStreamReader(reqBody));
+                    body = new StringBuilder();
+                    txt = null;
+                    while ((txt = reader.readLine()) != null) {
+                        body.append(txt);
+                    }
+                    reqBody.close();
+                    user = body.toString();
+                    jsonObject = new JSONObject(user);
+                    try {
+                        userController.updateUser(jsonObject.getString("id"), jsonObject.getString("firstName"), jsonObject.getString("lastName"), jsonObject.getString("password"),
+                                jsonObject.getString("additionalName"), jsonObject.getString("picLoc"), jsonObject.getString("country"),
+                                jsonObject.getString("city"), jsonObject.getString("profession"), jsonObject.getString("header"));
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                    Files.createDirectories(Paths.get("src/main/resources/" + jsonObject.getString("id")));
                     response = "Done";
                 }
                 break;
