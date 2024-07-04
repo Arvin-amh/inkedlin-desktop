@@ -1,5 +1,6 @@
 package com.arvian.client;
 import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.ArrayList;
 
 public class User {
@@ -181,7 +182,4 @@ public class User {
         this.skills.remove(s);
     }
 
-    public User getNowTamas() {
-        return this;
-    }
 }

@@ -103,7 +103,7 @@ public class NewPostController implements Initializable {
     private String savePost(Post post) throws IOException {
         try {
             String response;
-            URL url = new URL("http://localhost:5432/posts/" + post.getOwnerId());
+            URL url = new URL("http://localhost:8081/posts/" + post.getOwnerId());
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
             con.setRequestProperty("Authorization", "Bearer " + "your_token_here");
 
@@ -132,7 +132,7 @@ public class NewPostController implements Initializable {
         for (int i = 0; i < pictures.size(); i++) {
             File file = pictures.get(i);
             try {
-                URL url = new URL("http://localhost:5432/media/" + "user_id" + "/" + postId + "(" + i + ")" + "/png");
+                URL url = new URL("http://localhost:8081/media/" + "user_id" + "/" + postId + "(" + i + ")" + "/png");
                 HttpURLConnection con = (HttpURLConnection) url.openConnection();
                 con.setRequestProperty("Authorization", "Bearer " + "your_token_here");
 

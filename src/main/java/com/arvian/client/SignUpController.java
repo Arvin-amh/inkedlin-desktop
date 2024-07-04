@@ -60,7 +60,7 @@ public class SignUpController implements Initializable {
             warning.setText(("password is invalid!"));
         else{
             try{
-                URL url = new URL("http://localhost:5432/users");
+                URL url = new URL("http://localhost:8081/users");
                 HttpURLConnection connection = (HttpURLConnection) url.openConnection();
                 connection.setRequestMethod("GET");
                 BufferedReader in = new BufferedReader(new InputStreamReader(connection.getInputStream()));
@@ -86,7 +86,7 @@ public class SignUpController implements Initializable {
                     warning.setText("this Email already exists!");
                 }else{
                     User user = new User(email.getText(),pass.getText(), name.getText(),familyname.getText());
-                    url = new URL("http://localhost:5432/users");
+                    url = new URL("http://localhost:8081/users");
                     connection = (HttpURLConnection) url.openConnection();
                     ObjectMapper objectMapper = new ObjectMapper();
                     String json = objectMapper.writeValueAsString(user);
@@ -101,7 +101,9 @@ public class SignUpController implements Initializable {
                     StringBuilder sb = new StringBuilder();
                     for (int c; (c = in.read()) > 0; )
                         sb.append((char) c);
+                    warning.setText("kir");
                     response = sb.toString();
+
 
                     if (response.equals("Done")) {
                         email.setText("");
@@ -110,7 +112,7 @@ public class SignUpController implements Initializable {
                         pass.setText("");
                         confirm_pass.setText("");
                         warning.setText("");
-                        SuccessL.setText("");
+                        //SuccessL.setText("");
                         //SuccessL.setText("Register completed");
                         HelloApplication tmp = new HelloApplication();
                         tmp.updateScene("Login");

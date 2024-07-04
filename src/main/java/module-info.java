@@ -14,6 +14,6 @@ module com.arvian.client {
     requires json;
     requires com.fasterxml.jackson.databind;
 
-    opens com.arvian.client to javafx.fxml;
+    opens com.arvian.client to javafx.fxml, com.fasterxml.jackson.databind;
     exports com.arvian.client;
 }
