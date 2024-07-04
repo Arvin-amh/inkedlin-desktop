@@ -56,7 +56,7 @@ public class UserHandler implements HttpHandler {
                 String user = body.toString();
                 JSONObject jsonObject = new JSONObject(user);
                 try {
-                    userController.createUser(jsonObject.getString("id"), jsonObject.getString("firstName"), jsonObject.getString("lastName"), jsonObject.getString("password"));
+                    userController.createUser(jsonObject.getString("id"), jsonObject.getString("firstName"), jsonObject.getString("lastName"), jsonObject.getString("pass"));
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -82,7 +82,7 @@ public class UserHandler implements HttpHandler {
                     user = body.toString();
                     jsonObject = new JSONObject(user);
                     try {
-                        userController.updateUser(jsonObject.getString("id"), jsonObject.getString("firstName"), jsonObject.getString("lastName"), jsonObject.getString("password"),
+                        userController.updateUser(jsonObject.getString("id"), jsonObject.getString("firstName"), jsonObject.getString("lastName"), jsonObject.getString("pass"),
                                 jsonObject.getString("additionalName"), jsonObject.getString("picLoc"), jsonObject.getString("country"),
                                 jsonObject.getString("city"), jsonObject.getString("profession"), jsonObject.getString("header"));
                     } catch (Exception e) {

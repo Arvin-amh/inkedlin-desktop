@@ -8,7 +8,8 @@ public class TamasDAO {
     private final Connection connection;
 
     public TamasDAO() throws SQLException {
-        this.connection = DriverManager.getConnection("your_database_url");
+        connection = DBHandler.getConnection();
+        createTamasTable();
     }
 
     public void createTamasTable() throws SQLException {

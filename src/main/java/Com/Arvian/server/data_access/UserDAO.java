@@ -13,12 +13,12 @@ public class UserDAO {
     }
 
     public void createUserTable() throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("CREATE TABLE IF NOT EXISTS users (id VARCHAR(36) PRIMARY KEY, first_name VARCHAR(255), last_name VARCHAR(255), password VARCHAR(255), country VARCHAR(255), additional_name VARCHAR(255), pic_loc VARCHAR(255), profession VARCHAR(255), city VARCHAR(255), header VARCHAR(255))");
+        PreparedStatement statement = connection.prepareStatement("CREATE TABLE IF NOT EXISTS users (email VARCHAR(36) PRIMARY KEY, first_name VARCHAR(255), last_name VARCHAR(255), password VARCHAR(255), country VARCHAR(255), additional_name VARCHAR(255), pic_loc VARCHAR(255), profession VARCHAR(255), city VARCHAR(255), header VARCHAR(255))");
         statement.executeUpdate();
     }
 
     public void saveUser(User user) throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("INSERT INTO users (id, first_name, last_name, password, country, additional_name, pic_loc, profession, city, header) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        PreparedStatement statement = connection.prepareStatement("INSERT INTO users (email, first_name, last_name, password, country, additional_name, pic_loc, profession, city, header) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
         statement.setString(1, user.getId());
         statement.setString(2, user.getFirstName());
         statement.setString(3, user.getLastName());
@@ -66,12 +66,12 @@ public class UserDAO {
         if (resultSet.next()) {
             User user = new User();
             user.setId(resultSet.getString("id"));
-            user.setFirstName(resultSet.getString("first_name"));
-            user.setLastName(resultSet.getString("last_name"));
-            user.setPass(resultSet.getString("password"));
+            user.setFirstName(resultSet.getString("firstName"));
+            user.setLastName(resultSet.getString("lastName"));
+            user.setPass(resultSet.getString("pass"));
             user.setCountry(resultSet.getString("country"));
-            user.setAdditionalName(resultSet.getString("additional_name"));
-            user.setPicLoc(resultSet.getString("pic_loc"));
+            user.setAdditionalName(resultSet.getString("additionalName"));
+            user.setPicLoc(resultSet.getString("picLoc"));
             user.setProfession(resultSet.getString("profession"));
             user.setCity(resultSet.getString("city"));
             user.setHeader(resultSet.getString("header"));
@@ -89,12 +89,12 @@ public class UserDAO {
         if (resultSet.next()) {
             User user = new User();
             user.setId(resultSet.getString("id"));
-            user.setFirstName(resultSet.getString("first_name"));
-            user.setLastName(resultSet.getString("last_name"));
-            user.setPass(resultSet.getString("password"));
+            user.setFirstName(resultSet.getString("firstName"));
+            user.setLastName(resultSet.getString("lastName"));
+            user.setPass(resultSet.getString("pass"));
             user.setCountry(resultSet.getString("country"));
-            user.setAdditionalName(resultSet.getString("additional_name"));
-            user.setPicLoc(resultSet.getString("pic_loc"));
+            user.setAdditionalName(resultSet.getString("additionalName"));
+            user.setPicLoc(resultSet.getString("picLoc"));
             user.setProfession(resultSet.getString("profession"));
             user.setCity(resultSet.getString("city"));
             user.setHeader(resultSet.getString("header"));
@@ -113,7 +113,7 @@ public class UserDAO {
             user.setId(resultSet.getString("id"));
             user.setFirstName(resultSet.getString("first_name"));
             user.setLastName(resultSet.getString("last_name"));
-            user.setPass(resultSet.getString("password"));
+            user.setPass(resultSet.getString("pass"));
             user.setCountry(resultSet.getString("country"));
             user.setAdditionalName(resultSet.getString("additional_name"));
             user.setPicLoc(resultSet.getString("pic_loc"));

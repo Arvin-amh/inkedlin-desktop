@@ -14,7 +14,7 @@ public class EducationDAO {
     }
 
     public void createEducationTable() throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("CREATE TABLE IF NOT EXISTS education (id VARCHAR(36) PRIMARY KEY, school_name VARCHAR(255), field_name VARCHAR(`255`), begin_edu DATE, end_edu DATE, grade DOUBLE, description VARCHAR(500), description_anjoman VARCHAR(500), im_studing_this BOOLEAN)");
+        PreparedStatement statement = connection.prepareStatement("CREATE TABLE IF NOT EXISTS education (id VARCHAR(36) PRIMARY KEY, school_name VARCHAR(255), field_name VARCHAR(255), begin_edu DATE, end_edu DATE, grade DOUBLE PRECISION, description VARCHAR(500), description_anjoman VARCHAR(500), im_studing_this BOOLEAN)");
         statement.executeUpdate();
     }
 
