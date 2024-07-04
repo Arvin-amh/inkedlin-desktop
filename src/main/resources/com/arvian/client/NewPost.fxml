@@ -29,11 +29,6 @@
                <font>
                   <Font name="Cambay Devanagari Bold" size="20.0" />
                </font></Label>
-            <ImageView fx:id="user_picture" fitHeight="64.0" fitWidth="79.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1">
-               <image>
-                  <Image url="@pic/icons8-profile-96.png" />
-               </image>
-            </ImageView>
             <Button mnemonicParsing="false" prefHeight="33.0" prefWidth="47.0">
                <graphic>
                   <ImageView fx:id="back_button" fitHeight="26.0" fitWidth="31.0" pickOnBounds="true" preserveRatio="true">
