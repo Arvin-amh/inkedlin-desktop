@@ -61,11 +61,11 @@ public class LoginController{
             in.close();
             String response = responseBuf.toString();
             HelloApplication.token = connection.getHeaderField("JWT");
-            if (response.equals("userID or pass is incorrect")) {
+            if (response.equals("username or pass is wrong!")) {
                 warning.setText(response);
             }else {
                 HelloApplication m = new HelloApplication();
-                url = new URL("http://localhost:8080/users/" + email.getText());
+                url = new URL("http://localhost:3306/users/" + email.getText());
                 connection = (HttpURLConnection) url.openConnection();
                 connection.setRequestMethod("GET");
                 responseCode = connection.getResponseCode();

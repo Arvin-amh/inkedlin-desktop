@@ -1,12 +1,33 @@
 package com.arvian.client;
 
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 
 import java.io.File;
 import java.util.List;
 
-public class PostController {
+public class NewPostController {
+    @FXML
+    private ImageView addImage;
+
+    @FXML
+    private Label imageName;
+
+    @FXML
+    private Label nameFamily;
+
+    @FXML
+    private Button post_button;
+
+    @FXML
+    private ImageView uploaded_image;
+
+    @FXML
+    private ImageView userPic;
     List <File> imgs;
     public void SelectFile(ActionEvent event) {
         FileChooser fc = new FileChooser();
@@ -22,7 +43,7 @@ public class PostController {
                     res += ", ";
             }
             imgs = f;
-            selectFileLabel.setText(res);
+            imageName.setText(res);
         }
     }
 }
