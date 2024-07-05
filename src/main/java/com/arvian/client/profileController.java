@@ -60,7 +60,7 @@ public class profileController implements Initializable {
     public void NumFollowers() throws IOException {
         try {
             String response;
-            URL url = new URL("http://localhost:8080/follows");
+            URL url = new URL("http://localhost:8083/follows");
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
             con.setRequestMethod("GET");
             int responseCode = con.getResponseCode();
@@ -91,7 +91,7 @@ public class profileController implements Initializable {
     public void NumFollowing() throws IOException {
         try {
             String response;
-            URL url = new URL("http://localhost:8080/follows");
+            URL url = new URL("http://localhost:8083/follows");
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
             con.setRequestMethod("GET");
             int responseCode = con.getResponseCode();

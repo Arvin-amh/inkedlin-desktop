@@ -47,7 +47,7 @@ public class LoginController{
         else if(pass.getText().length() == 0)
             warning.setText("password field is empty!");
         try{
-            URL url = new URL("http://localhost:8080/meet/" + email.getText() +
+            URL url = new URL("http://localhost:8083/meet/" + email.getText() +
                     "/" + pass.getText());
             HttpURLConnection connection = ((HttpURLConnection) url.openConnection());
             connection.setRequestMethod("GET");
@@ -65,7 +65,7 @@ public class LoginController{
                 warning.setText(response);
             }else {
                 HelloApplication m = new HelloApplication();
-                url = new URL("http://localhost:8080/users/" + email.getText());
+                url = new URL("http://localhost:8083/users/" + email.getText());
                 connection = (HttpURLConnection) url.openConnection();
                 connection.setRequestMethod("GET");
                 responseCode = connection.getResponseCode();
@@ -78,14 +78,14 @@ public class LoginController{
                 in.close();
                 response = response2.toString();
                 JSONObject obj = new JSONObject(response);
-                User user = new User(obj.getString("id"), obj.getString("pass"), obj.getString("email"),
+                User user = new User(obj.getString("id"), obj.getString("pass"),
                         obj.getString("firstName"), obj.getString("lastName"),
-                        obj.getString("addiotionalName"), obj.getString("header"));
+                        obj.getString("additionalName"), obj.getString("header"));
                 HelloApplication.mainUser = user;
                 email.setText("");
                 pass.setText("");
-                warning.setText("");;
-                m.updateScene("FYP");
+                warning.setText("GoodJob");
+                m.updateScene("fyp");
             }
 
         }catch (ConnectException e){

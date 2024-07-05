@@ -17,7 +17,7 @@ public class HelloApplication extends Application {
         stge = stage;
         stage.setResizable(false);
         LogIn = new Scene((new FXMLLoader(HelloApplication.class.getResource("login.fxml"))).load());
-        SignUp = new Scene((new FXMLLoader(HelloApplication.class.getResource("signup.fxml"))).load());
+        //SignUp = new Scene((new FXMLLoader(HelloApplication.class.getResource("signup.fxml"))).load());
         stage.setTitle("InkedLin");
         stge.setScene(LogIn);
         stage.show();
@@ -26,7 +26,6 @@ public class HelloApplication extends Application {
     public static void main(String[] args) {
         launch();
     }
-
     public void updateScene(String s) throws IOException {
         switch (s) {
             case "Login":
@@ -65,9 +64,9 @@ public class HelloApplication extends Application {
 //            case "TrendPage":
 //                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("TrendPage.fxml"))).load()));
 //                break;
-//            case "FYP":
-//                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("FYP.fxml"))).load()));
-//                break;
+            case "fyp":
+                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("fyp.fxml"))).load()));
+                break;
         }
     }
 }
