@@ -1,5 +1,6 @@
 package com.arvian.client;
 
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.Date;
@@ -8,7 +9,7 @@ public class Post {
     @JsonProperty("postId")
     private String postId;
     @JsonProperty("postPicLoc")
-    private String pospicLoc;
+    private String postPicLoc;
 
     @JsonProperty("ownerId")
     private String ownerId;
@@ -28,10 +29,10 @@ public class Post {
     @JsonProperty("viewsCount")
     private int viewsCount;
 
-    @JsonProperty("createdAt")
-    private Date createdAt;
+//    @JsonProperty("createdAt")
+//    private Date createdAt;
 
-    public Post(String postId, String ownerId, String text, int likesCount, int commentsCount, int sharesCount, int viewsCount, Date createdAt, String pospicLoc) {
+    public Post(String postId, String ownerId, String text, int likesCount, int commentsCount, int sharesCount, int viewsCount, String pospicLoc) {
         this.postId = postId;
         this.ownerId = ownerId;
         this.text = text;
@@ -39,18 +40,7 @@ public class Post {
         this.commentsCount = commentsCount;
         this.sharesCount = sharesCount;
         this.viewsCount = viewsCount;
-        this.createdAt = createdAt;
-        this.pospicLoc = pospicLoc;
-    }
-    public Post(String postId, String ownerId, String text, String pospicLoc) {
-        this.postId = postId;
-        this.ownerId = ownerId;
-        this.text = text;
-        this.pospicLoc = pospicLoc;
-        likesCount = 0;
-        commentsCount = 0;
-        sharesCount = 0;
-        viewsCount = 0;
+        this.postPicLoc = pospicLoc;
     }
 
     public Post() {
@@ -69,8 +59,7 @@ public class Post {
                 ", commentsCount=" + commentsCount +
                 ", sharesCount=" + sharesCount +
                 ", viewsCount=" + viewsCount +
-                ", createdAt=" + createdAt +
-                ", pospicLoc='" + pospicLoc + '\'' +
+                ", postPicLoc='" + postPicLoc + '\'' +
                 '}';
     }
 
@@ -130,19 +119,19 @@ public class Post {
         this.viewsCount = viewsCount;
     }
 
-    public Date getCreatedAt() {
-        return createdAt;
+//    public Date getCreatedAt() {
+//        return createdAt;
+//    }
+
+//    public void setCreatedAt(Date createdAt) {
+//        this.createdAt = createdAt;
+//    }
+
+    public String getPostPicLoc() {
+        return postPicLoc;
     }
 
-    public void setCreatedAt(Date createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public String getPospicLoc() {
-        return pospicLoc;
-    }
-
-    public void setPospicLoc(String pospicLoc) {
-        this.pospicLoc = pospicLoc;
+    public void setPostPicLoc(String postPicLoc) {
+        this.postPicLoc = postPicLoc;
     }
 }
