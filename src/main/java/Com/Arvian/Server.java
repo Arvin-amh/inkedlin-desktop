@@ -1,5 +1,6 @@
 package Com.Arvian ;
 import Com.Arvian.server.http_handler.*;
+import Com.Arvian.server.models.Education;
 import com.sun.net.httpserver.HttpServer;
 
 import java.io.IOException;
@@ -16,12 +17,14 @@ public class Server {
             server.createContext("/follows", new FollowHandler());
             server.createContext("/hashtag", new HashtagHandler());
             server.createContext("/like", new LikeHandler());
-            server.createContext("/direct", new MessageHandler());
+            server.createContext("/message", new MessageHandler());
             server.createContext("/login", new LoginHandler());
             server.createContext("/meet", new MeetHandler());
             server.createContext("/skills", new SkillsHandler());
             server.createContext("/posts", new PostHandler());
             server.createContext("/media", new MediaHandler());
+            server.createContext("/tamas", new TamasHandler());
+            server.createContext("/edu", new EducationHandler());
             server.start();
         } catch (IOException e) {
             e.printStackTrace();

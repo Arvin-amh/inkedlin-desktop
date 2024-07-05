@@ -31,6 +31,16 @@ public class Education {
     @JsonProperty("Skills")//todo:check jsonproperty for arraylists
     private ArrayList<String> skills;
 
+    public Education(String userId, String schoolName, String fieldName, double grade, String description, String descriptionAnjoman, boolean imStudingThis) {
+        this.userId = userId;
+        this.schoolName = schoolName;
+        this.fieldName = fieldName;
+        this.grade = grade;
+        this.description = description;
+        this.descriptionAnjoman = descriptionAnjoman;
+        ImStudingThis = imStudingThis;
+    }
+
     public Education(String schoolName, String fieldName, Date beginEdu, Date endEdu, double grade, String description, String descriptionAnjoman, boolean imStudingThis) {
         this.schoolName = schoolName;
         this.fieldName = fieldName;

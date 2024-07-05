@@ -57,7 +57,9 @@ public class EducationHandler implements HttpHandler {
                 String newEdu = body.toString();
                 JSONObject jsonObject = new JSONObject(newEdu);
                 try {
-                    userController.creatEducation(jsonObject.getString("email"), jsonObject.getString("schoolName"), jsonObject.getString("fieldName"));
+                    userController.creatEducation(jsonObject.getString("email"), jsonObject.getString("schoolName"), jsonObject.getString("fieldName"),
+                            jsonObject.getDouble("grade"), jsonObject.getString("description"),jsonObject.getString("decriptionAnjoman"),
+                            jsonObject.getBoolean("ImStudingThis"));
                 } catch (SQLException e) {
                     throw new RuntimeException(e);
                 }
