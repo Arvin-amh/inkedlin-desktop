@@ -71,7 +71,7 @@
 //            ArrayList<User> userss = new ArrayList<>();
 //            for (String t : users) {
 //                JSONObject obj = new JSONObject(t);
-//                User user = new User(obj.getString("id"), obj.getString("pass"), obj.getString("email"), obj.getString("firstname"), obj.getString("lastname"), obj.getString("additional_name"), obj.getString("header"));
+//                User user = new User(obj.getString("id"), obj.getString("pass"), obj.getString("firstname"), obj.getString("lastname"), obj.getString("additional_name"), obj.getString("header"));
 //                if (user.getId().toLowerCase().contains(clue) || user.getFirstName().toLowerCase().contains(clue) || user.getLastName().toLowerCase().contains(clue))
 //                    userss.add(user);
 //            }
@@ -83,7 +83,7 @@
 //
 //            for (User usr : userss) {
 //                try {
-//                    profileComponent p = new profileComponent(usr, bio);
+//                    ProfileView p = new ProfileView(usr, bio);
 //                    vbox.getChildren().add(p);
 //                } catch (IOException e) {
 //                    throw new RuntimeException(e);
@@ -120,51 +120,6 @@
 //                    vbox.getChildren().add(new tweetComponent(t));
 //            }
 //        }
-//    }
-//    public void setImageToButton(Button b, String path) {
-//        Image image = new Image(Path.of(path).toUri().toString());
-//        ImageView view = new ImageView(image);
-//        view.setFitHeight(b.getPrefHeight() - 50);
-//        view.setFitWidth(b.getPrefWidth() - 50);
-//        b.setGraphic(view);
-//    }
-//    public void setImageToButtonOr(Button b, String path) {
-//        Image image = new Image(Path.of(path).toUri().toString());
-//        ImageView view = new ImageView(image);
-//        view.setFitHeight(b.getPrefHeight() - 5);
-//        view.setFitWidth(b.getPrefWidth() - 5);
-//        b.setGraphic(view);
-//    }
-//
-//    public void setProf_button(ActionEvent event) throws Exception {
-//        HelloApplication m = new HelloApplication();
-//        Clear();
-//        m.changeScene(2);
-//    }
-//    public void setDirect_button(ActionEvent event) throws Exception {
-//        HelloApplication m = new HelloApplication();
-//        Clear();
-//        m.changeScene(7);
-//    }
-//    public void setSearch_button(ActionEvent event) throws Exception {
-//        HelloApplication m = new HelloApplication();
-//        Clear();
-//        m.changeScene(6);
-//    }
-//    public void setTimeline_button(ActionEvent event) throws Exception {
-//        HelloApplication m = new HelloApplication();
-//        Clear();
-//        m.changeScene(4);
-//    }
-//    public void setTweet_button(ActionEvent event) throws Exception {
-//        HelloApplication m = new HelloApplication();
-//        Clear();
-//        m.changeScene(5);
-//    }
-//    public void goBack() throws Exception {
-//        HelloApplication m = new HelloApplication();
-//        Clear();
-//        m.changeScene(1);
 //    }
 //    public void Back_button_Entered() {
 //        back_button.setStyle("-fx-background-color: #9136FF;");

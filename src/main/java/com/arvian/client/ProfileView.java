@@ -53,13 +53,11 @@
 //    Button blocklistLabel;
 //    TextField webTextField;
 //    TextField locTextField;
-//    JFXTextArea bioTextArea;
 //    User user;
-//    Bio bio;
 //    Image AvatarImage;
 //    Image HeaderImage;
 //    Rectangle rectangleClip;
-//    public profileComponent(User user, Bio bio) throws IOException {
+//    public ProfileView(User user) throws IOException {
 //        user_idLabel = new Label("@" + user.getId());
 //        AvatarImage = getAvatar(user);
 //        HeaderImage = getHeader(user);
@@ -77,15 +75,9 @@
 //        bioLabel = new Label("Bio");
 //        webLabel = new Label("Website");
 //        locLabel = new Label("Location");
-//        blocklistLabel = new Button("Blocklist(" + numOfBlocks(HelloApplication.loggedin_user) + ")");
 //
-//
-//        bioTextArea = new JFXTextArea();
-//        bioTextArea.setText(bio.getBiography());
 //        webTextField = new TextField();
-//        webTextField.setText(bio.getWebsite());
 //        locTextField = new TextField();
-//        locTextField.setText(bio.getLocation());
 //
 //        circleClipProfile = new Circle(50);
 //        HeaderImageView.setFitWidth(580);
@@ -93,15 +85,14 @@
 //        rectangleClip = new Rectangle(600, 200);
 //        HeaderImageView.setClip(rectangleClip);
 //        this.user = user;
-//        this.bio = bio;
 //        setConfig();
 //        setLocation();
 //        setAction();
 ////        this.getChildren().addAll(user_idLabel,HeaderImageView, AvatarImageView,followersLabel, followingLabel, NumberFollowersLabel, NumberFollowingLabel,
 ////                                    FollowButton, nameLabel, bioLabel, webLabel, locLabel, nameTextField, bioTextArea, webTextField, locTextField);
 //        this.getChildren().addAll(circleClipProfile, HeaderImageView, user_idLabel, nameLabel, followersLabel, followingLabel, NumberFollowersLabel, NumberFollowingLabel,
-//                bioLabel, bioTextArea, webLabel, locLabel, webTextField, locTextField);
-//        if (!HelloApplication.loggedin_user.getId().equals(user.getId()))
+//                bioLabel, webLabel, locLabel, webTextField, locTextField);
+//        if (!HelloApplication.mainUser.getId().equals(user.getId()))
 //            this.getChildren().addAll(FollowButton, blockButton, sendMessageLabel);
 //        else
 //            this.getChildren().add(blocklistLabel);
