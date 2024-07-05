@@ -43,6 +43,9 @@ public class HelloApplication extends Application {
             case "Search":
                 stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("search.fxml"))).load()));
                 break;
+            case "NewPost":
+                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("NewPost.fxml"))).load()));
+                break;
 //            case "Timeline":
 //                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("Timeline.fxml"))).load()));
 //                break;

@@ -42,11 +42,11 @@ public class Post {
         this.createdAt = createdAt;
         this.pospicLoc = pospicLoc;
     }
-    public Post(String postId, String ownerId, String text, Date createdAt) {
+    public Post(String postId, String ownerId, String text, String pospicLoc) {
         this.postId = postId;
         this.ownerId = ownerId;
         this.text = text;
-        this.createdAt = createdAt;
+        this.pospicLoc = pospicLoc;
         likesCount = 0;
         commentsCount = 0;
         sharesCount = 0;
@@ -70,6 +70,7 @@ public class Post {
                 ", sharesCount=" + sharesCount +
                 ", viewsCount=" + viewsCount +
                 ", createdAt=" + createdAt +
+                ", pospicLoc='" + pospicLoc + '\'' +
                 '}';
     }
 

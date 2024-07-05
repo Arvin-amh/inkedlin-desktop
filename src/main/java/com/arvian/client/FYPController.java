@@ -1,5 +1,7 @@
 package com.arvian.client;
 
+import com.almasb.fxgl.entity.action.Action;
+import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.scene.layout.VBox;
@@ -13,6 +15,7 @@ import java.net.ConnectException;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.ResourceBundle;
 
@@ -25,7 +28,7 @@ public class FYPController implements Initializable {
         postVbox = new VBox();
         posts = new ArrayList<>();
         try {
-            posts = getAllTweets();
+            posts = getAllPosts();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -46,7 +49,7 @@ public class FYPController implements Initializable {
             }
         }
     }
-    public static ArrayList<Post>getAllTweets() throws IOException{
+    public static ArrayList<Post>getAllPosts() throws IOException{
         ArrayList<Post> res = new ArrayList<>();
         try {
             HelloApplication m = new HelloApplication();
@@ -66,7 +69,8 @@ public class FYPController implements Initializable {
             String[] postss = toStringArray(obj);
             for (String t : postss) {
                 JSONObject jsonObject = new JSONObject(t);
-                Post pst = new Post(jsonObject.getString("id"), jsonObject.getString("writerId"), jsonObject.getString("ownerId"), jsonObject.getString("text"), jsonObject.getString("quoteTweetId"), new Date(jsonObject.getLong("createdAt")), jsonObject.getInt("likes"), jsonObject.getInt("retweets"), jsonObject.getInt("replies"));
+                Post pst = new Post(jsonObject.getString("postId"), jsonObject.getString("ownerId"),
+                        jsonObject.getString("postText"), jsonObject.getString("pospicLoc"));
                 String arr = jsonObject.getString("postPicLoc");
                 pst.setPospicLoc(arr);
                 res.add(pst);
@@ -178,7 +182,6 @@ public class FYPController implements Initializable {
             System.out.println("Connection failed");
             return false;
         }
-        return true;
     }
     public static ArrayList<Like> Likelist(String postId) throws IOException{
         String response;
@@ -204,4 +207,16 @@ public class FYPController implements Initializable {
         }
         return likess;
     }
+//    public static void setNewPost_button(ActionEvent actionEvent) {
+//        try {
+//            HelloApplication m = new HelloApplication();
+//            m.updateScene("NewPost");
+//        }
+//        catch (ConnectException e) {
+//            System.out.println("Connection failed");
+//        }
+//        catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//    }
 }

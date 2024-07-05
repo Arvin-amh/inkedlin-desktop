@@ -55,7 +55,8 @@ public class NewPostController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // Set user picture and name
         user_picture.setImage(new Image("file:src/main/resources/com/example/linkedin_client/pic/icons8-profile-96.png"));
-        nameFamily.setText("Name FamilyName"); // Set the actual user name here
+        //set login user name here :
+        nameFamily.setText(HelloApplication.mainUser.getFirstName()); // Set the actual user name here
 
         pictures = new ArrayList<>();
     }
@@ -81,7 +82,7 @@ public class NewPostController implements Initializable {
     @FXML
     private void handlePostButton(ActionEvent event) {
         if (!text.getText().trim().isEmpty()) {
-            Post post = new Post("",HelloApplication.mainUser.getId(),text.getText(), new Date());
+            Post post = new Post("",HelloApplication.mainUser.getId(),text.getText(),user_picture.getImage().getUrl());
             for (File picture : pictures) {
                 post.setPospicLoc(picture.toURI().toString());
             }

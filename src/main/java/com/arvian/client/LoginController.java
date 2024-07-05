@@ -84,7 +84,6 @@ public class LoginController{
                 HelloApplication.mainUser = user;
                 email.setText("");
                 pass.setText("");
-                warning.setText("GoodJob");
                 m.updateScene("fyp");
             }
 
