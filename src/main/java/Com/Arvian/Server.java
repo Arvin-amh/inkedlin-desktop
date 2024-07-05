@@ -20,6 +20,8 @@ public class Server {
             server.createContext("/login", new LoginHandler());
             server.createContext("/meet", new MeetHandler());
             server.createContext("/skills", new SkillsHandler());
+            server.createContext("/posts", new PostHandler());
+            server.createContext("/media", new MediaHandler());
             server.start();
         } catch (IOException e) {
             e.printStackTrace();
