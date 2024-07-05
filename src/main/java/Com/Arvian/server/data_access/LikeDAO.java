@@ -36,7 +36,7 @@ public class LikeDAO {
     }
 
     public void deleteLikes() throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("DELETE FROM likes");
+        PreparedStatement statement = connection.prepareStatement("DELETE * FROM likes");
         statement.executeUpdate();
     }
 

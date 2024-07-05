@@ -1,6 +1,8 @@
 package Com.Arvian.server.data_access;
 
 import Com.Arvian.server.models.Comment;
+import Com.Arvian.server.models.Like;
+
 import java.sql.*;
 import java.util.ArrayList;
 
@@ -59,6 +61,17 @@ public class CommentDAO {
 
         return null;
     }
+    public ArrayList<Comment> getCommentsByPostId(String postId) throws SQLException {
+        PreparedStatement statement = connection.prepareStatement("SELECT * FROM comments WHERE post_id = ?");
+        statement.setString(1, postId);
+        ArrayList<Comment> coms = new ArrayList<>();
+        var resultSet = statement.executeQuery();
+        while (resultSet.next()) {
+            coms.add(new Comment(resultSet.getString("commentId") ,resultSet.getString("commentUserId"), resultSet.getString("commentPostId"), resultSet.getString("commentContent")));
+        }
+
+        return coms;
+    }
 
     public ArrayList<Comment> getComments() throws SQLException {
         String sql = "SELECT * FROM comments";
@@ -76,5 +89,22 @@ public class CommentDAO {
         }
 
         return comments;
+    }
+
+    public ArrayList<Comment> getCommentsByUserId(String userId) throws SQLException {
+        PreparedStatement statement = connection.prepareStatement("SELECT * FROM comments WHERE commentUserId = ?");
+        statement.setString(1, userId);
+        ArrayList<Comment> coms = new ArrayList<>();
+        var resultSet = statement.executeQuery();
+        while (resultSet.next()) {
+            coms.add(new Comment(resultSet.getString("commentId") ,resultSet.getString("commentUserId"), resultSet.getString("commentPostId"), resultSet.getString("commentContent")));
+        }
+
+        return coms;
+    }
+
+    public void deleteComments() throws SQLException{
+        PreparedStatement statement = connection.prepareStatement("DELETE * FROM comments");
+        statement.executeUpdate();
     }
 }
