@@ -48,16 +48,11 @@ public class PostHandler implements HttpHandler {
                     JSONObject jsonObject = new JSONObject(newPost);
                     String post_id = "";
                     try {
-                        System.out.println("ownerId: " + jsonObject.getString("ownerId"));
-                        System.out.println("text: " + jsonObject.getString("text"));
-                        System.out.println("likesCount: " + jsonObject.getInt("likesCount"));
-                        System.out.println("sharesCount: " + jsonObject.getInt("sharesCount"));
-                        System.out.println("commentsCount: " + jsonObject.getInt("commentsCount"));
-                        System.out.println("postPicLoc: " + jsonObject.getString("postPicLoc"));
-
                         post_id = postController.createPost(jsonObject.getString("ownerId"), jsonObject.getString("text"), jsonObject.getInt("likesCount"), jsonObject.getInt("sharesCount"), jsonObject.getInt("commentsCount"), jsonObject.getString("postPicLoc"));
                     } catch (SQLException e) {
                         System.out.println("SQLException occurred: " + e.getMessage());
+                        e.printStackTrace();
+
                     } catch (JSONException e) {
                         System.out.println("JSONException occurred: " + e.getMessage());
                     } catch (NullPointerException e) {

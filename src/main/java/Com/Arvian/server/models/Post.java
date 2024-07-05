@@ -8,7 +8,7 @@ public class Post {
     @JsonProperty("postId")
     private String postId;
     @JsonProperty("postPicLoc")
-    private String pospicLoc;
+    private String postPicLoc;
 
     @JsonProperty("ownerId")
     private String ownerId;
@@ -40,7 +40,7 @@ public class Post {
         this.sharesCount = sharesCount;
         this.viewsCount = viewsCount;
         this.createdAt = createdAt;
-        this.pospicLoc = pospicLoc;
+        this.postPicLoc = pospicLoc;
     }
 
     public Post() {
@@ -60,7 +60,7 @@ public class Post {
                 ", sharesCount=" + sharesCount +
                 ", viewsCount=" + viewsCount +
                 ", createdAt=" + createdAt +
-                ", pospicLoc='" + pospicLoc + '\'' +
+                ", postPicLoc='" + postPicLoc + '\'' +
                 '}';
     }
 
@@ -128,11 +128,11 @@ public class Post {
         this.createdAt = createdAt;
     }
 
-    public String getPosPicLoc() {
-        return pospicLoc;
+    public String getPostPicLoc() {
+        return postPicLoc;
     }
 
-    public void setPosPicLoc(String pospicLoc) {
-        this.pospicLoc = pospicLoc;
+    public void setPostPicLoc(String postPicLoc) {
+        this.postPicLoc = postPicLoc;
     }
 }
