@@ -207,16 +207,17 @@ public class FYPController implements Initializable {
         }
         return likess;
     }
-//    public static void setNewPost_button(ActionEvent actionEvent) {
-//        try {
-//            HelloApplication m = new HelloApplication();
-//            m.updateScene("NewPost");
-//        }
-//        catch (ConnectException e) {
-//            System.out.println("Connection failed");
-//        }
-//        catch (IOException e) {
-//            throw new RuntimeException(e);
-//        }
-//    }
+    public void setNewPost_button(ActionEvent actionEvent) {
+        System.out.println("New Post");
+        try {
+            HelloApplication m = new HelloApplication();
+            m.updateScene("NewPost");
+        }
+        catch (ConnectException e) {
+            System.out.println("Connection failed");
+        }
+        catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

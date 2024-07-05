@@ -36,6 +36,8 @@ public class NewPostController implements Initializable {
 
     @FXML
     private Button back_button;
+    @FXML
+    private ImageView back_button_image;
 
     @FXML
     private Button selectImage;
@@ -91,9 +93,9 @@ public class NewPostController implements Initializable {
                 String postId = savePost(post);
                 if (!postId.equals("Connection failed")) {
                     savePictures(postId);
-                    // Show success message
+                    System.out.println("Post saved successfully");
                 } else {
-                    // Show error message
+                    System.out.println("Post failed to save");
                 }
             } catch (IOException e) {
                 e.printStackTrace();
