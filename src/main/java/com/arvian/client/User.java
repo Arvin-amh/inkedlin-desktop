@@ -176,4 +176,11 @@ public class User {
         this.skills.remove(s);
     }
 
+    public String getHeader() {
+        return header;
+    }
+
+    public void setHeader(String header) {
+        this.header = header;
+    }
 }

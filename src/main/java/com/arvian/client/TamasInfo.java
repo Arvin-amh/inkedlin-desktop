@@ -20,13 +20,12 @@ public class TamasInfo {
     private String Siasat;
     public TamasInfo() {
     }
-    public TamasInfo(String profLink, String email, String phoneNumber, String phoneType, String address, Date birthday, String siasat) {
+    public TamasInfo(String profLink, String email, String phoneNumber, String phoneType, String address, String siasat) {
         this.profLink = profLink;
         this.email = email;
         this.phoneNumber = phoneNumber;
         this.phoneType = phoneType;
         Address = address;
-        this.birthday = birthday;
         Siasat = siasat;
     }
     public TamasInfo(String email, String phoneNumber, String phoneType) {
