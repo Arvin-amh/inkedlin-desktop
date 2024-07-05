@@ -6,9 +6,6 @@ import Com.Arvian.server.data_access.UserDAO;
 import Com.Arvian.server.models.Education;
 import Com.Arvian.server.models.TamasInfo;
 import Com.Arvian.server.models.User;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import java.sql.SQLException;
 import java.util.ArrayList;
 
@@ -17,12 +14,14 @@ public class UserController {
     private final EducationDAO educationDAO;
     private final JobDAO jobDAO;
     private final TamasDAO tamasDAO;
+
     public UserController() throws SQLException{
         userDAO = new UserDAO();
         educationDAO = new EducationDAO();
         jobDAO = new JobDAO();
         tamasDAO = new TamasDAO();
     }
+
     public boolean containUser (String ID) {
         if (ID == null) return false;
         try {
@@ -31,6 +30,7 @@ public class UserController {
             throw new RuntimeException(e);
         }
     }
+
     public boolean containUser (String email, String pass) {
         if (email == null || pass == null) return false;
         try {
@@ -40,91 +40,141 @@ public class UserController {
         }
     }
 
-    public String getUserByIdAndPass(String id, String pass) throws SQLException, JsonProcessingException {
+    public String getUserByIdAndPass(String id, String pass) throws SQLException {
         User user = userDAO.getUser(id, pass);
         if (user == null) return null;
-        ObjectMapper objectMapper = new ObjectMapper();
-        return objectMapper.writeValueAsString(user);
+        return userToJson(user);
     }
-    public String getUserById(String id) throws SQLException, JsonProcessingException{
+
+    public String getUserById(String id) throws SQLException {
         User user = userDAO.getUser(id);
         if (user == null) return null;
-        ObjectMapper objectMapper = new ObjectMapper();
-        return objectMapper.writeValueAsString(user);
+        return userToJson(user);
     }
-    public String getTamasInfoById(String id) throws SQLException, JsonProcessingException{
+
+    public String getTamasInfoById(String id) throws SQLException {
         User user = userDAO.getUser(id);
         if (user == null) return null;
-        TamasInfo t = null;
-        try{
+        TamasInfo t;
+        try {
             t = tamasDAO.getTamasInfoById(id);
-        }catch (NullPointerException e){
+        } catch (NullPointerException e) {
             return null;
         }
-        ObjectMapper objectMapper = new ObjectMapper();
-        return objectMapper.writeValueAsString(t);
+        return tamasInfoToJson(t);
     }
-    public String getEducations() throws SQLException, JsonProcessingException{
+
+    public String getEducations() throws SQLException {
         ArrayList<Education> list = educationDAO.getAllEducations();
-        ObjectMapper objectMapper = new ObjectMapper();
-        String response = objectMapper.writeValueAsString(list);
-        return response;
+        return listToJson(list);
     }
-    public void createUser(String email, String pass, String firstName, String lastName) throws SQLException{
-        User u = new User(email, pass, firstName, lastName , "null", "null", "null", "null", "null", "null");
-        //User u = new User(email, pass, firstName, lastName);
+
+    public void createUser(String email, String pass, String firstName, String lastName) throws SQLException {
+        User u = new User(email, pass, firstName, lastName);
         if (containUser(email)) userDAO.updateUser(u);
         else userDAO.saveUser(u);
     }
-    public void deleteUser(String email) throws SQLException{
+
+    public void deleteUser(String email) throws SQLException {
         User u = new User();
         u.setId(email);
         userDAO.deleteUser(u);
     }
+
+    public void updateUser(String id, String pass, String firstName, String lastName, String additionalName, String picLoc, String country, String city, String profession, String header) throws SQLException {
+        User user = new User(id, pass, firstName, lastName, additionalName,picLoc,country,city,profession, header);
+        userDAO.updateUser(user);
+    }
+
     public void deleteUsers() throws SQLException {
         userDAO.deleteUsers();
     }
-    public String getUsers() throws SQLException, JsonProcessingException {
+
+    public String getUsers() throws SQLException {
         ArrayList<User> users = userDAO.getUsers();
-        ObjectMapper objectMapper = new ObjectMapper();
-        String response = objectMapper.writeValueAsString(users);
-        return response;
+        return listToJson(users);
     }
-    public void createTamasInfo(String email, String phoneNumber, String phoneType) throws SQLException{
+
+    public void createTamasInfo(String email, String phoneNumber, String phoneType) throws SQLException {
         TamasInfo t = new TamasInfo(email, phoneNumber, phoneType);
         if (!containUser(email)) throw new SQLException("User does not exist");//TODO:check this and try to refactor it
-        else{
+        else {
             if(tamasDAO.getTamasInfoById(email) == null) tamasDAO.saveTamasInfo(t);
             else tamasDAO.updateTamasInfo(t);
         }
     }
-    public void deleteTamasInfo(String email) throws SQLException{
+
+    public void deleteTamasInfo(String email) throws SQLException {
         tamasDAO.deleteTamasInfo(email);
     }
 
-    public void deleteTamasInfos() throws SQLException{
+    public void deleteTamasInfos() throws SQLException {
         tamasDAO.deleteTamasInfos();
     }
-    public String getTamasInfos() throws SQLException, JsonProcessingException{
+
+    public String getTamasInfos() throws SQLException {
         ArrayList<TamasInfo> list = tamasDAO.getTamasInfos();
-        ObjectMapper objectMapper = new ObjectMapper();
-        String response = objectMapper.writeValueAsString(list);
-        return response;
+        return listToJson(list);
     }
 
-    public void creatEducation(String email, String schoolName, String fieldName) throws SQLException{
+    public void creatEducation(String email, String schoolName, String fieldName) throws SQLException {
         Education e = new Education(email, schoolName, fieldName);
         if (!containUser(email)) throw new SQLException("User does not exist");//TODO:check this and try to refactor it
-        else{
+        else {
             if(educationDAO.getEducationById(email) == null) educationDAO.saveEducation(e);
             else educationDAO.updateEducation(e);
         }
     }
 
-    public void deleteEducation(String email) throws SQLException{
+    public void deleteEducation(String email) throws SQLException {
         educationDAO.deleteEducation(email);
     }
-    public void deleteEducations() throws SQLException{
+
+    public void deleteEducations() throws SQLException {
         educationDAO.deleteEducations();
+    }
+
+    private String userToJson(User user) {
+        return "{"
+                + "\"id\":\"" + user.getId() + "\","
+                + "\"pass\":\"" + user.getPass() + "\","
+                + "\"firstName\":\"" + user.getFirstName() + "\","
+                + "\"lastName\":\"" + user.getLastName() + "\","
+                + "\"additionalName\":\"" + user.getAdditionalName() + "\","
+                + "\"header\":\"" + user.getHeader() + "\""
+                + "}";
+    }
+
+    private String tamasInfoToJson(TamasInfo tamasInfo) {
+        return "{"
+                + "\"email\":\"" + tamasInfo.getEmail() + "\","
+                + "\"phoneNumber\":\"" + tamasInfo.getPhoneNumber() + "\","
+                + "\"phoneType\":\"" + tamasInfo.getPhoneType() + "\""
+                + "}";
+    }
+
+    private <T> String listToJson(ArrayList<T> list) {
+        StringBuilder json = new StringBuilder("[");
+        for (int i = 0; i < list.size(); i++) {
+            T item = list.get(i);
+            if (i > 0) json.append(",");
+            if (item instanceof User) {
+                json.append(userToJson((User) item));
+            } else if (item instanceof TamasInfo) {
+                json.append(tamasInfoToJson((TamasInfo) item));
+            } else if (item instanceof Education) {
+                json.append(educationToJson((Education) item));
+            }
+        }
+        json.append("]");
+        return json.toString();
+    }
+
+    private String educationToJson(Education education) {
+        return "{"
+                + "\"email\":\"" + education.getUserId() + "\","
+                + "\"schoolName\":\"" + education.getSchoolName() + "\","
+                + "\"fieldName\":\"" + education.getFieldName() + "\""
+                + "}";
     }
 }

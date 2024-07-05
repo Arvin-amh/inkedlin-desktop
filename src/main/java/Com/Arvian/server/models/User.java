@@ -40,8 +40,19 @@ public class User {
 
     @JsonProperty("header")
     private String header;
-
-    public User(String id, String pass, String email, String firstName, String lastName, String additionalName, String header) {
+    public User(String id, String pass, String firstName, String lastName, String additionalName, String picLoc, String country, String city, String profession, String header){
+        this.id = id;
+        this.pass = pass;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.additionalName = additionalName;
+        this.picLoc = picLoc;
+        this.country = country;
+        this.city = city;
+        this.profession = profession;
+        this.header = header;
+    }
+    public User(String id, String pass, String firstName, String lastName, String additionalName, String header) {
         this.id = id;
         this.pass = pass;
         this.firstName = firstName;
@@ -186,5 +197,13 @@ public class User {
 
     public User getNowTamas() {
         return this;
+    }
+
+    public String getHeader() {
+        return header;
+    }
+
+    public void setHeader(String header) {
+        this.header = header;
     }
 }

@@ -35,7 +35,9 @@ public class UserHandler implements HttpHandler {
                 } else if(splittedPath.length == 3) {
                     String userId = splittedPath[2];
                     try {
+                        //System.out.println("get");
                         response = userController.getUserById(userId);
+                        System.out.println("response: " + response);
                         if (response == null) response = "No-User";
                     } catch (SQLException e) {
                         e.printStackTrace();
@@ -56,7 +58,7 @@ public class UserHandler implements HttpHandler {
                 String user = body.toString();
                 JSONObject jsonObject = new JSONObject(user);
                 try {
-                    userController.createUser(jsonObject.getString("id"), jsonObject.getString("firstName"), jsonObject.getString("lastName"), jsonObject.getString("pass"));
+                    userController.createUser(jsonObject.getString("id"),jsonObject.getString("pass"), jsonObject.getString("firstName"), jsonObject.getString("lastName"));
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -68,10 +70,10 @@ public class UserHandler implements HttpHandler {
                     response = "invalid-voroodi";
                 } else if (!userController.containUser(splittedPath[2])) {
                     response = "user-not-found";
-                } else if (!splittedPath[2].equals(JwtHandler.ExtractUserAuth.extract(exchange))) {
-                    response = "permission-denied";
-                } else {
-<<<<<<< HEAD
+//                } else if (!splittedPath[2].equals(JwtHandler.ExtractUserAuth.extract(exchange))) {
+//                    response = "permission-denied";
+                }
+                else {
                     reqBody = exchange.getRequestBody();
                     reader = new BufferedReader(new InputStreamReader(reqBody));
                     body = new StringBuilder();
@@ -83,15 +85,13 @@ public class UserHandler implements HttpHandler {
                     user = body.toString();
                     jsonObject = new JSONObject(user);
                     try {
-                        userController.updateUser(jsonObject.getString("id"), jsonObject.getString("firstName"), jsonObject.getString("lastName"), jsonObject.getString("pass"),
+                        userController.updateUser(jsonObject.getString("id"), jsonObject.getString("pass"), jsonObject.getString("firstName"), jsonObject.getString("lastName"),
                                 jsonObject.getString("additionalName"), jsonObject.getString("picLoc"), jsonObject.getString("country"),
                                 jsonObject.getString("city"), jsonObject.getString("profession"), jsonObject.getString("header"));
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
                     Files.createDirectories(Paths.get("src/main/resources/" + jsonObject.getString("id")));
-=======
->>>>>>> parent of 336c7e9 (comit)
                     response = "Done";
                 }
                 break;
