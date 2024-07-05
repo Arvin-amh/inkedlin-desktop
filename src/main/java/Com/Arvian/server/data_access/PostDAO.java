@@ -15,12 +15,12 @@ public class PostDAO {
     }
 
     public void createPostTable() throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("CREATE TABLE IF NOT EXISTS posts (post_id SERIAL PRIMARY KEY, owner_id VARCHAR(36) NOT NULL, text VARCHAR(300) NOT NULL, likes_count INT DEFAULT 0, comments_count INT DEFAULT 0, shares_count INT DEFAULT 0, views_count INT DEFAULT 0, created_at TIMESTAMP DEFAULT now())");
+        PreparedStatement statement = connection.prepareStatement("CREATE TABLE IF NOT EXISTS posts (post_id SERIAL PRIMARY KEY, owner_id VARCHAR(36) NOT NULL, text VARCHAR(300) NOT NULL, likes_count INT DEFAULT 0, comments_count INT DEFAULT 0, shares_count INT DEFAULT 0, views_count INT DEFAULT 0, created_at TIMESTAMP DEFAULT now(), postpicloc VARCHAR(255))");
         statement.executeUpdate();
     }
 
     public void savePost(Post post) throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("INSERT INTO posts (post_id, owner_id, text, likes_count, comments_count, shares_count, views_count) VALUES (?, ?, ?, ?, ?, ?, ?)");
+        PreparedStatement statement = connection.prepareStatement("INSERT INTO posts (post_id, owner_id, text, likes_count, comments_count, shares_count, views_count, postpicloc) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
         statement.setString(1, post.getPostId());
         statement.setString(2, post.getOwnerId());
         statement.setString(3, post.getText());
@@ -28,18 +28,20 @@ public class PostDAO {
         statement.setInt(5, post.getCommentsCount());
         statement.setInt(6, post.getSharesCount());
         statement.setInt(7, post.getViewsCount());
+        statement.setString(8, post.getPosPicLoc());
         statement.executeUpdate();
     }
 
     public void updatePost(Post post) throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("UPDATE posts SET owner_id = ?, text = ?, likes_count = ?, comments_count = ?, shares_count = ?, views_count = ? WHERE post_id = ?");
+        PreparedStatement statement = connection.prepareStatement("UPDATE posts SET owner_id = ?, text = ?, likes_count = ?, comments_count = ?, shares_count = ?, views_count = ? ,postpicloc = ? WHERE post_id = ?");
         statement.setString(1, post.getOwnerId());
         statement.setString(2, post.getText());
         statement.setInt(3, post.getLikesCount());
         statement.setInt(4, post.getCommentsCount());
         statement.setInt(5, post.getSharesCount());
         statement.setInt(6, post.getViewsCount());
-        statement.setString(7, post.getPostId());
+        statement.setString(7, post.getPosPicLoc());
+        statement.setString(8, post.getPostId());
         statement.executeUpdate();
     }
 
@@ -70,8 +72,8 @@ public class PostDAO {
             int viewsCount = resultSet.getInt("views_count");
             Timestamp timestamp = resultSet.getTimestamp("created_at");
             Date createdAt = new Date(timestamp.getTime());
-            String postPicLoc = resultSet.getString("postPicLoc");
-            return new Post(postId, ownerId, text, likesCount, commentsCount, sharesCount, viewsCount, createdAt, postPicLoc);
+            String postpicloc = resultSet.getString("postpicloc");
+            return new Post(postId, ownerId, text, likesCount, commentsCount, sharesCount, viewsCount, createdAt, postpicloc);
         }
         return null;
     }
@@ -90,9 +92,9 @@ public class PostDAO {
             int viewsCount = resultSet.getInt("views_count");
             Timestamp timestamp = resultSet.getTimestamp("created_at");
             Date createdAt = new Date(timestamp.getTime());
-            String postPicLoc = resultSet.getString("postPicLoc");
+            String postpicloc = resultSet.getString("postpicloc");
 
-            posts.add(new Post(postId, ownerId, text, likesCount, commentsCount, sharesCount, viewsCount, createdAt, postPicLoc));
+            posts.add(new Post(postId, ownerId, text, likesCount, commentsCount, sharesCount, viewsCount, createdAt, postpicloc));
         }
         return posts;
     }
@@ -111,9 +113,9 @@ public class PostDAO {
             int viewsCount = resultSet.getInt("views_count");
             Timestamp timestamp = resultSet.getTimestamp("created_at");
             Date createdAt = new Date(timestamp.getTime());
-            String postPicLoc = resultSet.getString("postPicLoc");
+            String postpicloc = resultSet.getString("postpicloc");
 
-            posts.add(new Post(postId, ownerId, text, likesCount, commentsCount, sharesCount, viewsCount, createdAt, postPicLoc));
+            posts.add(new Post(postId, ownerId, text, likesCount, commentsCount, sharesCount, viewsCount, createdAt, postpicloc));
         }
         return posts;
     }

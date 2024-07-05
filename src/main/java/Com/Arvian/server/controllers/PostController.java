@@ -22,13 +22,14 @@ public class PostController {
         post.setText(text);
         postDAO.savePost(post);
     }
-    public String createPost( String ownerId, String text, int likes, int reposts, int replies) throws SQLException {
+    public String createPost( String ownerId, String text, int likes, int reposts, int replies , String postPicLoc) throws SQLException {
         Post post = new Post();
         post.setOwnerId(ownerId);
         post.setText(text);
         post.setLikesCount(likes);
-        post.setCommentsCount(reposts);
-        post.setSharesCount(replies);
+        post.setCommentsCount(replies);
+        post.setSharesCount(reposts);
+        post.setPosPicLoc(postPicLoc);
         postDAO.savePost(post);
         return post.getPostId();
     }

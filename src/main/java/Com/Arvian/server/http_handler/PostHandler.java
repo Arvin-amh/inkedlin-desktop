@@ -12,6 +12,7 @@ import java.sql.SQLException;
 import java.sql.Date;
 
 public class PostHandler implements HttpHandler {
+    int cnt = 0;
     @Override
     public void handle(HttpExchange exchange) throws IOException {
         PostController postController = null;
@@ -28,10 +29,10 @@ public class PostHandler implements HttpHandler {
             // ip:port/posts/
             case "POST":
                 if (splittedPath.length == 3) {
-                    if (!splittedPath[2].equals(JwtHandler.ExtractUserAuth.extract(exchange))) {
-                        response = "permission-denied";
-                        break;
-                    }
+//                    if (!splittedPath[2].equals(JwtHandler.ExtractUserAuth.extract(exchange))) {
+//                        response = "permission-denied";
+//                        break;
+//                    }
 
                     InputStream requestBody = exchange.getRequestBody();
                     BufferedReader reader = new BufferedReader(new InputStreamReader(requestBody));
@@ -47,12 +48,24 @@ public class PostHandler implements HttpHandler {
                     JSONObject jsonObject = new JSONObject(newPost);
                     String post_id = "";
                     try {
-                        post_id = postController.createPost(jsonObject.getString("ownerId"), jsonObject.getString("text"), jsonObject.getInt("likes"), jsonObject.getInt("reposts"), jsonObject.getInt("replies"));
+                        System.out.println("ownerId: " + jsonObject.getString("ownerId"));
+                        System.out.println("text: " + jsonObject.getString("text"));
+                        System.out.println("likesCount: " + jsonObject.getInt("likesCount"));
+                        System.out.println("sharesCount: " + jsonObject.getInt("sharesCount"));
+                        System.out.println("commentsCount: " + jsonObject.getInt("commentsCount"));
+                        System.out.println("postPicLoc: " + jsonObject.getString("postPicLoc"));
+
+                        post_id = postController.createPost(jsonObject.getString("ownerId"), jsonObject.getString("text"), jsonObject.getInt("likesCount"), jsonObject.getInt("sharesCount"), jsonObject.getInt("commentsCount"), jsonObject.getString("postPicLoc"));
                     } catch (SQLException e) {
-                        e.printStackTrace();
+                        System.out.println("SQLException occurred: " + e.getMessage());
+                    } catch (JSONException e) {
+                        System.out.println("JSONException occurred: " + e.getMessage());
+                    } catch (NullPointerException e) {
+                        System.out.println("NullPointerException occurred: " + e.getMessage());
                     }
 
                     response = post_id;
+                    System.out.println("Post created with id: " + post_id);
                 }
                 else
                     response = "unknown request";

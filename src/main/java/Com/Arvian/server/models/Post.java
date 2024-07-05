@@ -60,6 +60,7 @@ public class Post {
                 ", sharesCount=" + sharesCount +
                 ", viewsCount=" + viewsCount +
                 ", createdAt=" + createdAt +
+                ", pospicLoc='" + pospicLoc + '\'' +
                 '}';
     }
 
@@ -127,11 +128,11 @@ public class Post {
         this.createdAt = createdAt;
     }
 
-    public String getPospicLoc() {
+    public String getPosPicLoc() {
         return pospicLoc;
     }
 
-    public void setPospicLoc(String pospicLoc) {
+    public void setPosPicLoc(String pospicLoc) {
         this.pospicLoc = pospicLoc;
     }
 }
