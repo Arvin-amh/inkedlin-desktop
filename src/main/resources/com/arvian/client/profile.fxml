@@ -18,20 +18,20 @@
          <children>
             <AnchorPane prefHeight="157.0" prefWidth="682.0">
                <children>
-                  <ImageView fx:id="profileImage" fitHeight="99.0" fitWidth="117.0" layoutX="292.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="profileImage" fitHeight="67.0" fitWidth="92.0" layoutX="12.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@pic/icons8-profile-96.png" />
+                        <Image url="@pic/default_profile_image.jpeg" />
                      </image>
                   </ImageView>
-               </children>
-            </AnchorPane>
-            <AnchorPane prefHeight="150.0" prefWidth="682.0">
-               <children>
-                  <Label fx:id="ProfileName" alignment="CENTER" layoutX="220.0" layoutY="23.0" prefHeight="35.0" prefWidth="242.0" text="YOUR NAME">
+                  <Label fx:id="ProfileName" alignment="CENTER" layoutX="76.0" layoutY="11.0" prefHeight="35.0" prefWidth="242.0" text="Name Of Person">
                      <font>
                         <Font name="Cambay Devanagari Bold" size="25.0" />
                      </font>
                   </Label>
+               </children>
+            </AnchorPane>
+            <AnchorPane prefHeight="150.0" prefWidth="682.0">
+               <children>
                   <Button fx:id="edit_profile" layoutX="240.0" layoutY="78.0" mnemonicParsing="false" onAction="#setEdit_profile" prefHeight="26.0" prefWidth="202.0" style="-fx-background-color: #00008B;" text="Edit Profile" textFill="WHITE">
                      <font>
                         <Font name="Cambay Devanagari Bold" size="13.0" />
@@ -46,14 +46,14 @@
       <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
             <GridPane alignment="CENTER" layoutX="196.0" layoutY="52.0" prefHeight="95.0" prefWidth="290.0">
-              <columnConstraints>
-                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
+               <columnConstraints>
+                  <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
                <children>
                   <Button fx:id="following_button" alignment="CENTER" layoutX="10.0" layoutY="99.0" mnemonicParsing="false" onAction="#setFollowing_button" prefHeight="26.0" prefWidth="136.0" style="-fx-background-color: #00008B;" text="Following" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                   <Label fx:id="followers_count" alignment="CENTER" prefHeight="42.0" prefWidth="145.0" text="223">
