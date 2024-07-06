@@ -57,7 +57,8 @@ public class TamasHandler implements HttpHandler {
                 String newTamasInfo = body.toString();
                 JSONObject jsonObject = new JSONObject(newTamasInfo);
                 try {
-                    userController.createTamasInfo(jsonObject.getString("email"), jsonObject.getString("phoneNumber"), jsonObject.getString("PhoneType"));
+                    userController.createTamasInfo(jsonObject.getString("profLink"),jsonObject.getString("email"), jsonObject.getString("phoneNumber"), jsonObject.getString("PhoneType"),
+                            jsonObject.getString("Address"), jsonObject.getString("Siasat"));
                 } catch (SQLException e) {
                     throw new RuntimeException(e);
                 }

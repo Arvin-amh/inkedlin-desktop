@@ -95,8 +95,8 @@ public class UserController {
         return listToJson(users);
     }
 
-    public void createTamasInfo(String email, String phoneNumber, String phoneType) throws SQLException {
-        TamasInfo t = new TamasInfo(email, phoneNumber, phoneType);
+    public void createTamasInfo(String profLink, String email, String phoneNumber, String phoneType, String address, String siasat) throws SQLException {
+        TamasInfo t = new TamasInfo(profLink, email, phoneNumber, phoneType, address, siasat);
         if (!containUser(email)) throw new SQLException("User does not exist");//TODO:check this and try to refactor it
         else {
             if(tamasDAO.getTamasInfoById(email) == null) tamasDAO.saveTamasInfo(t);
@@ -117,8 +117,8 @@ public class UserController {
         return listToJson(list);
     }
 
-    public void creatEducation(String email, String schoolName, String fieldName) throws SQLException {
-        Education e = new Education(email, schoolName, fieldName);
+    public void creatEducation(String email, String schoolName, String fieldName, double grade, String description, String descriptionAnjoman, boolean imStudingThis) throws SQLException {
+        Education e = new Education(email, schoolName, fieldName, grade, description, descriptionAnjoman, imStudingThis);
         if (!containUser(email)) throw new SQLException("User does not exist");//TODO:check this and try to refactor it
         else {
             if(educationDAO.getEducationById(email) == null) educationDAO.saveEducation(e);
