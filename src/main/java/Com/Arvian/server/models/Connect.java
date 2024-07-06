@@ -18,6 +18,12 @@ public class Connect {
         this.status = status;
         this.note = note;
     }
+
+    public Connect(String requester, String receiver) {
+        this.requester = requester;
+        this.receiver = receiver;
+    }
+
     public Connect() {
     }
 

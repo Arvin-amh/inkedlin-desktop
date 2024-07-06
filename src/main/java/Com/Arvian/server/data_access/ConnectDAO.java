@@ -1,6 +1,8 @@
 package Com.Arvian.server.data_access;
 
 import Com.Arvian.server.models.Connect;
+import Com.Arvian.server.models.Follow;
+
 import java.sql.*;
 import java.util.ArrayList;
 
@@ -45,6 +47,29 @@ public class ConnectDAO {
 
         return connectionRequests;
     }
+    public void deleteConnects() throws SQLException {
+        PreparedStatement preparedStatement = connection.prepareStatement("DELETE FROM connections");
+        preparedStatement.executeUpdate();
+    }
+    public void deleteConnect(Connect c) throws SQLException {
+        PreparedStatement preparedStatement = connection.prepareStatement("DELETE FROM connections WHERE requester = ? AND receiver = ?");
+        preparedStatement.setString(1, c.getRequester());
+        preparedStatement.setString(2, c.getReceiver());
+        preparedStatement.executeUpdate();
+    }
+    public ArrayList<Connect> getConnects() throws SQLException {
+        PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM connections");
+        ResultSet resultSet = preparedStatement.executeQuery();
+        ArrayList<Connect> cc = new ArrayList<>();
+        while (resultSet.next()) {
+            Connect c = new Connect();
+            c.setRequester(resultSet.getString("follower"));
+            c.setReceiver(resultSet.getString("followed"));
+            cc.add(c);
+        }
+        return cc;
+    }
+
 
     public void updateConnectionRequestStatus(String requestId, String status) throws SQLException {
         String sql = "UPDATE connections SET status = ? WHERE id = ?";
@@ -52,5 +77,42 @@ public class ConnectDAO {
         statement.setString(1, status);
         statement.setString(2, requestId);
         statement.executeUpdate();
+    }
+
+    public ArrayList<Connect> getRequesters(String id) throws SQLException {
+        PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM connections WHERE receiver = ?");
+        preparedStatement.setString(1, id);
+        ResultSet resultSet = preparedStatement.executeQuery();
+        ArrayList<Connect> cc = new ArrayList<>();
+        while (resultSet.next()) {
+            Connect c = new Connect();
+            c.setRequester(resultSet.getString("follower"));
+            c.setReceiver(resultSet.getString("followed"));
+            cc.add(c);
+        }
+        return cc;
+    }
+
+    public ArrayList<Connect> getReceivers(String id) throws SQLException {
+        PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM connections WHERE requester = ?");
+        preparedStatement.setString(1, id);
+        ResultSet resultSet = preparedStatement.executeQuery();
+        ArrayList<Connect> cc = new ArrayList<>();
+        while (resultSet.next()) {
+            Connect c = new Connect();
+            c.setRequester(resultSet.getString("follower"));
+            c.setReceiver(resultSet.getString("followed"));
+            cc.add(c);
+        }
+        return cc;
+    }
+
+    public boolean checkConnect(Connect c) throws SQLException{
+        PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM connections WHERE requester = ? AND receiver = ?");
+        preparedStatement.setString(1, c.getRequester());
+        preparedStatement.setString(2, c.getReceiver());
+        ResultSet resultSet = preparedStatement.executeQuery();
+        boolean isFollowing = resultSet.next();
+        return isFollowing;
     }
 }
