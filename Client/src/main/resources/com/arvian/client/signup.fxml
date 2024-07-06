@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="516.0" prefWidth="620.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.arvian.client.SignUpController">
+   <left>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="25.0" layoutY="159.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@pic/icons8-ink-96.png" />
+               </image>
+            </ImageView>
+            <Label layoutX="53.0" layoutY="137.0" text="InkedLin" textFill="#1500ff">
+               <font>
+                  <Font name="Cambay Devanagari Bold" size="31.0" />
+               </font>
+            </Label>
+            <Button fx:id="login" layoutX="62.0" layoutY="408.0" mnemonicParsing="false" onAction="#setLogin_button" prefHeight="26.0" prefWidth="78.0" style="-fx-background-color: #5D18DC;" text="Log In" textFill="WHITE" />
+            <Label layoutX="30.0" layoutY="391.0" prefHeight="17.0" prefWidth="142.0" text="Do You Have Account ?" textFill="#00a6ff" />
+            <Label layoutX="14.0" layoutY="126.0" text="welcome to" textFill="#1500ff">
+               <font>
+                  <Font name="Cambay Devanagari Bold" size="15.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+   </left>
+   <right>
+      <AnchorPane prefHeight="516.0" prefWidth="460.0" style="-fx-background-color: #230C98;" BorderPane.alignment="CENTER">
+         <children>
+            <GridPane layoutX="14.0" layoutY="145.0" prefHeight="245.0" prefWidth="352.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="146.0" minWidth="0.0" prefWidth="101.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="352.0" minWidth="10.0" prefWidth="251.0" />
+              </columnConstraints>
+              <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Label alignment="CENTER_RIGHT" prefHeight="17.0" prefWidth="105.0" text="Email " textFill="#00a1ff" GridPane.rowIndex="1">
+                     <font>
+                        <Font name="Cambay Devanagari Bold" size="17.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="26.0" prefHeight="17.0" prefWidth="105.0" text="Name " textFill="#009dff" GridPane.rowIndex="2">
+                     <font>
+                        <Font name="Cambay Devanagari Bold" size="17.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="82.0" prefHeight="17.0" prefWidth="105.0" text="FamilyName " textFill="#00afff" GridPane.rowIndex="3">
+                     <font>
+                        <Font name="Cambay Devanagari Bold" size="17.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="130.0" prefHeight="17.0" prefWidth="105.0" text="Confirm Pass " textFill="#00bfff" GridPane.rowIndex="6">
+                     <font>
+                        <Font name="Cambay Devanagari Bold" size="17.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="17.0" prefHeight="17.0" prefWidth="105.0" text="Password " textFill="#00acff" GridPane.rowIndex="5">
+                     <font>
+                        <Font name="Cambay Devanagari Bold" size="17.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="email" style="-fx-background-radius: 20;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <TextField fx:id="name" layoutX="97.0" layoutY="18.0" style="-fx-background-radius: 20;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <TextField fx:id="familyname" layoutX="97.0" layoutY="59.0" style="-fx-background-radius: 20;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Label alignment="CENTER" prefHeight="17.0" prefWidth="367.0" style="-fx-background-color: #5D18DC;" text="password should contain at least 8 digit with letter and numbers" textAlignment="CENTER" textFill="WHITE" GridPane.columnSpan="2" GridPane.rowIndex="4">
+                     <font>
+                        <Font size="11.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="warning" prefHeight="18.0" prefWidth="252.0" textFill="RED" GridPane.columnIndex="1" />
+                  <PasswordField fx:id="pass" style="-fx-background-radius: 20;" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <PasswordField fx:id="confirm_pass" layoutX="111.0" layoutY="189.0" style="-fx-background-radius: 20;" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+               </children>
+            </GridPane>
+            <Button fx:id="signup_button" layoutX="171.0" layoutY="409.0" mnemonicParsing="false" onAction="#setSignup_button" prefHeight="26.0" prefWidth="78.0" style="-fx-background-color: #5D18DC;" text="SIGN UP" textFill="WHITE" />
+            <Label fx:id="eror" alignment="CENTER" layoutX="32.0" layoutY="115.0" prefHeight="17.0" prefWidth="356.0" textAlignment="CENTER" />
+         </children>
+      </AnchorPane>
+   </right>
+</BorderPane>

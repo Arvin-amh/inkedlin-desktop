@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.CheckMenuItem?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<TabPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.arvian.client.EditProfileController">
+   <tabs>
+      <Tab fx:id="introduction_tab" closable="false" text="Introduction">
+        <content>
+            <ScrollPane prefHeight="658.0" prefWidth="686.0">
+               <content>
+                  <VBox prefHeight="680.0" prefWidth="687.0">
+                     <children>
+                        <HBox prefHeight="481.0" prefWidth="678.0">
+                           <children>
+                              <VBox>
+                                 <children>
+                                    <ImageView fx:id="profile_image" fitHeight="164.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@pic/icons8-profile-96.png" />
+                                       </image>
+                                    </ImageView>
+                                    <Button fx:id="upload_profile" mnemonicParsing="false" onAction="#handleSelectImage" prefHeight="26.0" prefWidth="165.0" text="Upload Profile Picture" />
+                                    <Label alignment="CENTER" prefHeight="17.0" prefWidth="166.0" text="max : 400*400 pixel and 1 Mg">
+                                       <font>
+                                          <Font size="10.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <GridPane prefHeight="366.0" prefWidth="509.0">
+                                <columnConstraints>
+                                  <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" maxWidth="-Infinity" />
+                                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="473.0" minWidth="10.0" prefWidth="389.0" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                  <RowConstraints />
+                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                </rowConstraints>
+                                 <children>
+                                    <Label alignment="CENTER_RIGHT" prefHeight="17.0" prefWidth="154.0" text="Name " GridPane.rowIndex="1">
+                                       <font>
+                                          <Font name="Cambay Devanagari Bold" size="17.0" />
+                                       </font>
+                                    </Label>
+                                    <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="14.0" prefHeight="17.0" prefWidth="154.0" text="FamilyName " GridPane.rowIndex="2">
+                                       <font>
+                                          <Font name="Cambay Devanagari Bold" size="17.0" />
+                                       </font>
+                                    </Label>
+                                    <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="38.0" prefHeight="17.0" prefWidth="154.0" text="AdditionalName " GridPane.rowIndex="3">
+                                       <font>
+                                          <Font name="Cambay Devanagari Bold" size="17.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="name" promptText="max 20 character" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <TextField fx:id="family_name" layoutX="223.0" layoutY="9.0" promptText="max 40 character" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <TextField fx:id="additional_name" layoutX="223.0" layoutY="34.0" promptText="max 40 character" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label alignment="CENTER" prefHeight="17.0" prefWidth="444.0" text="INTRO" textAlignment="CENTER" GridPane.columnIndex="1">
+                                       <font>
+                                          <Font name="Cambay Devanagari Bold" size="15.0" />
+                                       </font>
+                                    </Label>
+                                    <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="219.0" prefHeight="17.0" prefWidth="154.0" text="HeadLine " GridPane.rowIndex="4">
+                                       <font>
+                                          <Font name="Cambay Devanagari Bold" size="17.0" />
+                                       </font>
+                                    </Label>
+                                    <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="219.0" prefHeight="17.0" prefWidth="154.0" text="Location " GridPane.rowIndex="5">
+                                       <font>
+                                          <Font name="Cambay Devanagari Bold" size="17.0" />
+                                       </font>
+                                    </Label>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                                       <children>
+                                          <TextField fx:id="country" promptText="country" />
+                                          <TextField fx:id="city" layoutX="10.0" layoutY="22.0" promptText="city" />
+                                       </children>
+                                    </HBox>
+                                    <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="219.0" prefHeight="17.0" prefWidth="154.0" text="Job " GridPane.rowIndex="6">
+                                       <font>
+                                          <Font name="Cambay Devanagari Bold" size="17.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="job" layoutX="131.0" layoutY="161.0" promptText="max 60 character" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                    <TextArea fx:id="headline" prefHeight="200.0" prefWidth="200.0" promptText="max 220 character" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <MenuButton fx:id="WorkStatus" mnemonicParsing="false" text="Work Status" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                                       <items>
+                                          <CheckMenuItem mnemonicParsing="false" text="Looking For New Job" />
+                                          <CheckMenuItem mnemonicParsing="false" text="Recruitment" />
+                                          <CheckMenuItem mnemonicParsing="false" text="Providing Services" />
+                                       </items>
+                                    </MenuButton>
+                                 </children>
+                              </GridPane>
+                           </children>
+                        </HBox>
+                        <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                           <children>
+                              <Button fx:id="SaveButton" layoutX="317.0" layoutY="123.0" mnemonicParsing="false" text="Save" />
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+        </content>
+      </Tab>
+      <Tab fx:id="education_tab" closable="false" text="Education">
+         <content>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <GridPane prefHeight="523.0" prefWidth="678.0">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="334.0" minWidth="10.0" prefWidth="140.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="548.0" minWidth="10.0" prefWidth="538.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints maxHeight="33.0" minHeight="10.0" prefHeight="33.0" vgrow="SOMETIMES" />
+                      <RowConstraints maxHeight="30.0" minHeight="10.0" prefHeight="27.0" vgrow="SOMETIMES" />
+                      <RowConstraints maxHeight="52.0" minHeight="10.0" prefHeight="19.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="89.0" minHeight="10.0" prefHeight="29.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="104.0" minHeight="10.0" prefHeight="23.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="95.0" minHeight="10.0" prefHeight="95.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="121.0" minHeight="10.0" prefHeight="88.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="121.0" minHeight="10.0" prefHeight="46.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <children>
+                        <Label alignment="CENTER" prefHeight="17.0" prefWidth="444.0" text="EDUCATION" textAlignment="CENTER" GridPane.columnIndex="1">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <Label alignment="CENTER" layoutX="150.0" layoutY="16.0" prefHeight="17.0" prefWidth="444.0" text="FieldOfStudy" textAlignment="CENTER" GridPane.rowIndex="1">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="FieldOfStudy" promptText="max 40 character" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label alignment="CENTER" layoutX="10.0" layoutY="48.0" prefHeight="17.0" prefWidth="444.0" text="NameOfSchool" textAlignment="CENTER" GridPane.rowIndex="2">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="NameOfSchool" layoutX="150.0" layoutY="45.0" promptText="max 40 character" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label alignment="CENTER" layoutX="10.0" layoutY="85.0" prefHeight="17.0" prefWidth="444.0" text="GraduationDate" textAlignment="CENTER" GridPane.rowIndex="3">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <DatePicker fx:id="GraduationDate" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Label alignment="CENTER" layoutX="10.0" layoutY="128.0" prefHeight="17.0" prefWidth="444.0" text="Grade" textAlignment="CENTER" GridPane.rowIndex="4">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="Grade" layoutX="150.0" layoutY="82.0" prefHeight="26.0" prefWidth="416.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <Label alignment="CENTER" layoutX="10.0" layoutY="171.0" prefHeight="38.0" prefWidth="138.0" text="Activities Of Associations" textAlignment="CENTER" GridPane.rowIndex="6">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <TextArea fx:id="ActivitiesOfAssociations" prefHeight="200.0" prefWidth="200.0" promptText="max 500 character" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                        <Label alignment="CENTER" layoutX="10.0" layoutY="229.0" prefHeight="38.0" prefWidth="138.0" text="Description" textAlignment="CENTER" GridPane.rowIndex="5">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <TextArea fx:id="Description" layoutX="148.0" layoutY="223.0" prefHeight="200.0" prefWidth="200.0" promptText="max 1000 character" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <CheckBox fx:id="ImStudingThis" mnemonicParsing="false" prefHeight="25.0" prefWidth="134.0" text="ImStudingThis" GridPane.rowIndex="7" />
+                     </children>
+                  </GridPane>
+                  <Button fx:id="SaveButton1" layoutX="316.0" layoutY="613.0" mnemonicParsing="false" text="Save" />
+               </children></AnchorPane>
+         </content>
+      </Tab>
+      <Tab fx:id="Connections_tab" closable="false" text="Connections">
+         <content>
+            <AnchorPane prefHeight="200.0" prefWidth="200.0">
+               <children>
+                  <GridPane prefHeight="377.0" prefWidth="678.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="334.0" minWidth="10.0" prefWidth="140.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="548.0" minWidth="10.0" prefWidth="538.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints maxHeight="33.0" minHeight="10.0" prefHeight="33.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="30.0" minHeight="10.0" prefHeight="27.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="52.0" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="104.0" minHeight="10.0" prefHeight="23.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="95.0" minHeight="10.0" prefHeight="49.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="142.0" minHeight="10.0" prefHeight="35.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="142.0" minHeight="10.0" prefHeight="35.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="142.0" minHeight="10.0" prefHeight="35.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="142.0" minHeight="10.0" prefHeight="35.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <Label alignment="CENTER" prefHeight="17.0" prefWidth="444.0" text="CONNECTIONS" textAlignment="CENTER" GridPane.columnIndex="1">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <Label alignment="CENTER" layoutX="150.0" layoutY="16.0" prefHeight="17.0" prefWidth="444.0" text="Email" textAlignment="CENTER" GridPane.rowIndex="1">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="Email" promptText="max 40 character" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label alignment="CENTER" layoutX="10.0" layoutY="85.0" prefHeight="17.0" prefWidth="444.0" text="Phone Type" textAlignment="CENTER" GridPane.rowIndex="2">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <Label alignment="CENTER" layoutX="10.0" layoutY="128.0" prefHeight="17.0" prefWidth="444.0" text="Adrress" textAlignment="CENTER" GridPane.rowIndex="3">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="Address" layoutX="150.0" layoutY="82.0" promptText="max 220 character" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <MenuButton fx:id="PhoneNumberType" mnemonicParsing="false" GridPane.rowIndex="2">
+                          <items>
+                            <MenuItem mnemonicParsing="false" text="Work" />
+                            <MenuItem mnemonicParsing="false" text="Home" />
+                              <MenuItem mnemonicParsing="false" text="Mobile" />
+                          </items>
+                        </MenuButton>
+                        <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                           <children>
+                              <Label alignment="CENTER" layoutY="9.0" prefHeight="21.0" prefWidth="100.0" text="Phone Number" textAlignment="CENTER">
+                                 <font>
+                                    <Font name="Cambay Devanagari Bold" size="15.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="PhoneNumber" layoutX="94.0" layoutY="6.0" />
+                           </children>
+                        </AnchorPane>
+                        <Label alignment="CENTER" layoutX="10.0" layoutY="116.0" prefHeight="17.0" prefWidth="444.0" text="Date Of Birth" textAlignment="CENTER" GridPane.rowIndex="4">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <AnchorPane prefHeight="70.0" prefWidth="538.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                           <children>
+                              <MenuButton fx:id="Month" layoutY="15.0" mnemonicParsing="false" text="Month">
+                                <items>
+                                  <MenuItem mnemonicParsing="false" text="Action 1" />
+                                  <MenuItem mnemonicParsing="false" text="Action 2" />
+                                </items>
+                              </MenuButton>
+                              <TextField fx:id="Day" layoutX="82.0" layoutY="15.0" prefHeight="26.0" prefWidth="49.0" promptText="Day" />
+                              <MenuButton fx:id="ShowDateToWho" layoutX="169.0" layoutY="14.0" mnemonicParsing="false" text="Show To Who ?">
+                                <items>
+                                  <MenuItem mnemonicParsing="false" text="Only Me" />
+                                  <MenuItem mnemonicParsing="false" text="EveryOne" />
+                                    <MenuItem mnemonicParsing="false" text="My Connections" />
+                                </items>
+                              </MenuButton>
+                           </children>
+                        </AnchorPane>
+                        <Label alignment="CENTER" layoutX="150.0" layoutY="16.0" prefHeight="17.0" prefWidth="444.0" text="Communication Way" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="15.0" />
+                           </font>
+                        </Label>
+                        <CheckBox mnemonicParsing="false" text="Telegram" GridPane.rowIndex="6">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="17.0" />
+                           </font>
+                        </CheckBox>
+                        <CheckBox layoutX="10.0" layoutY="262.0" mnemonicParsing="false" text="Skype" GridPane.rowIndex="7">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="17.0" />
+                           </font>
+                        </CheckBox>
+                        <CheckBox layoutX="10.0" layoutY="307.0" mnemonicParsing="false" text="Other" GridPane.rowIndex="8">
+                           <font>
+                              <Font name="Cambay Devanagari Bold" size="17.0" />
+                           </font>
+                        </CheckBox>
+                        <TextField fx:id="TelegramID" layoutX="150.0" layoutY="45.0" promptText="Telegram ID : @" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                        <TextField fx:id="SkypeID" layoutX="150.0" layoutY="262.0" promptText="Skype ID : " GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                        <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="8">
+                           <children>
+                              <TextField fx:id="OtherName" layoutY="10.0" promptText="Name" />
+                              <TextField fx:id="OtherID" layoutX="166.0" layoutY="10.0" promptText="ID" />
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </GridPane>
+                  <Button fx:id="SaveButton2" layoutX="312.0" layoutY="613.0" mnemonicParsing="false" text="Save" />
+               </children>
+            </AnchorPane>
+         </content>
+      </Tab>
+      <Tab closable="false" text="Permissions">
+         <content>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+         </content>
+      </Tab>
+      <Tab closable="false" text="Organization">
+         <content>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+         </content>
+      </Tab>
+      <Tab closable="false" text="Skills">
+         <content>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+         </content>
+      </Tab>
+   </tabs>
+</TabPane>
