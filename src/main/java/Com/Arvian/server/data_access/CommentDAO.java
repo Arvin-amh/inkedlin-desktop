@@ -14,7 +14,7 @@ public class CommentDAO {
         createCommentTable();
     }
     public void createCommentTable() throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("CREATE TABLE IF NOT EXISTS comments (commentId VARCHAR(36) PRIMARY KEY, commentUserId VARCHAR(36), commentPostId VARCHAR(36), commentContent TEXT)");
+        PreparedStatement statement = connection.prepareStatement("CREATE TABLE IF NOT EXISTS comments (commentId VARCHAR(36) PRIMARY KEY, commentUserId VARCHAR(36), commentPostId VARCHAR(36), commentContent VARCHAR(400))");
         statement.executeUpdate();
     }
     public void saveComment(Comment comment) throws SQLException {

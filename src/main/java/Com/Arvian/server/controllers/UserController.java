@@ -97,7 +97,13 @@ public class UserController {
 
     public void createTamasInfo(String profLink, String email, String phoneNumber, String phoneType, String address, String siasat) throws SQLException {
         TamasInfo t = new TamasInfo(profLink, email, phoneNumber, phoneType, address, siasat);
-        if (!containUser(email)) throw new SQLException("User does not exist");//TODO:check this and try to refactor it
+
+        if (!containUser(email)) {
+
+            System.out.println("User does not exist");
+            throw new SQLException("User does not exist");
+        }//TODO:check this and try to refactor it
+
         else {
             if(tamasDAO.getTamasInfoById(email) == null) tamasDAO.saveTamasInfo(t);
             else tamasDAO.updateTamasInfo(t);

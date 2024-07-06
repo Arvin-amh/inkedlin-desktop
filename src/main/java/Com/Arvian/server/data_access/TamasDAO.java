@@ -13,80 +13,96 @@ public class TamasDAO {
     }
 
     public void createTamasTable() throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("CREATE TABLE IF NOT EXISTS tamas (email VARCHAR(255) PRIMARY KEY, profLink VARCHAR(255), phoneNumber VARCHAR(255), phoneType VARCHAR(255), Address VARCHAR(255), birthday DATE, Siasat VARCHAR(255))");        statement.executeUpdate();
+        String createTableSQL = "CREATE TABLE IF NOT EXISTS tamas (" +
+                "email VARCHAR(255) PRIMARY KEY, " +
+                "profLink VARCHAR(255), " +
+                "phoneNumber VARCHAR(255), " +
+                "phoneType VARCHAR(255), " +
+                "address VARCHAR(255), " +
+                "siasat VARCHAR(255))";
+        try (PreparedStatement statement = connection.prepareStatement(createTableSQL)) {
+            statement.executeUpdate();
+        }
     }
 
     public void saveTamasInfo(TamasInfo tamasInfo) throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("INSERT INTO tamas VALUES (?, ?, ?, ?, ?, ?, ?)");
-        statement.setString(1, tamasInfo.getEmail());
-        statement.setString(2, tamasInfo.getProfLink());
-        statement.setString(3, tamasInfo.getPhoneNumber());
-        statement.setString(4, tamasInfo.getPhoneType());
-        statement.setString(5, tamasInfo.getAddress());
-        statement.setDate(6, new java.sql.Date(tamasInfo.getBirthday().getTime()));
-        statement.setString(7, tamasInfo.getSiasat());
-        statement.executeUpdate();
+        String insertSQL = "INSERT INTO tamas (email, profLink, phoneNumber, phoneType, address, siasat) VALUES (?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement statement = connection.prepareStatement(insertSQL)) {
+            statement.setString(1, tamasInfo.getEmail());
+            statement.setString(2, tamasInfo.getProfLink());
+            statement.setString(3, tamasInfo.getPhoneNumber());
+            statement.setString(4, tamasInfo.getPhoneType());
+            statement.setString(5, tamasInfo.getAddress());
+            statement.setString(6, tamasInfo.getSiasat());
+            statement.executeUpdate();
+        }
     }
 
-    public void deleteTamasInfo(String userId) throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("DELETE FROM tamas WHERE email = ?");
-        statement.setString(1, userId);
-        statement.executeUpdate();
+    public void deleteTamasInfo(String email) throws SQLException {
+        String deleteSQL = "DELETE FROM tamas WHERE email = ?";
+        try (PreparedStatement statement = connection.prepareStatement(deleteSQL)) {
+            statement.setString(1, email);
+            statement.executeUpdate();
+        }
     }
+
     public void deleteTamasInfos() throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("DELETE FROM tamas");
-        statement.executeUpdate();
+        String deleteAllSQL = "DELETE FROM tamas";
+        try (PreparedStatement statement = connection.prepareStatement(deleteAllSQL)) {
+            statement.executeUpdate();
+        }
     }
 
     public void updateTamasInfo(TamasInfo tamasInfo) throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("UPDATE tamas SET email = ?, ProfLink = ?, phoneNumber = ?, phoneType = ?, Address = ?, birthday = ?, Siasat = ? WHERE email = ?");
-        statement.setString(1, tamasInfo.getEmail());
-        statement.setString(2, tamasInfo.getProfLink());
-        statement.setString(3, tamasInfo.getPhoneNumber());
-        statement.setString(4, tamasInfo.getPhoneType());
-        statement.setString(5, tamasInfo.getAddress());
-        statement.setDate(6, new java.sql.Date(tamasInfo.getBirthday().getTime()));
-        statement.setString(7, tamasInfo.getSiasat());
-        statement.executeUpdate();
+        String updateSQL = "UPDATE tamas SET profLink = ?, phoneNumber = ?, phoneType = ?, address = ?, siasat = ? WHERE email = ?";
+        try (PreparedStatement statement = connection.prepareStatement(updateSQL)) {
+            statement.setString(1, tamasInfo.getProfLink());
+            statement.setString(2, tamasInfo.getPhoneNumber());
+            statement.setString(3, tamasInfo.getPhoneType());
+            statement.setString(4, tamasInfo.getAddress());
+            statement.setString(5, tamasInfo.getSiasat());
+            statement.setString(6, tamasInfo.getEmail());
+            statement.executeUpdate();
+        }
     }
 
     public TamasInfo getTamasInfoById(String email) throws SQLException {
-        PreparedStatement statement = connection.prepareStatement("SELECT * FROM tamas WHERE email = ?");
-        statement.setString(1, email);
-        ResultSet resultSet = statement.executeQuery();
+        String selectSQL = "SELECT * FROM tamas WHERE email = ?";
+        try (PreparedStatement statement = connection.prepareStatement(selectSQL)) {
+            statement.setString(1, email);
+            ResultSet resultSet = statement.executeQuery();
 
-        if (resultSet.next()) {
-            TamasInfo tamasInfo = new TamasInfo();
-            tamasInfo.setEmail(resultSet.getString("email"));
-            tamasInfo.setProfLink(resultSet.getString("profLink"));
-            tamasInfo.setPhoneNumber(resultSet.getString("phoneNumber"));
-            tamasInfo.setPhoneType(resultSet.getString("phoneType"));
-            tamasInfo.setAddress(resultSet.getString("Address"));
-            tamasInfo.setBirthday(resultSet.getDate("birthday"));
-            tamasInfo.setSiasat(resultSet.getString("Siasat"));
-            return tamasInfo;
+            if (resultSet.next()) {
+                TamasInfo tamasInfo = new TamasInfo();
+                tamasInfo.setEmail(resultSet.getString("email"));
+                tamasInfo.setProfLink(resultSet.getString("profLink"));
+                tamasInfo.setPhoneNumber(resultSet.getString("phoneNumber"));
+                tamasInfo.setPhoneType(resultSet.getString("phoneType"));
+                tamasInfo.setAddress(resultSet.getString("address"));
+                tamasInfo.setSiasat(resultSet.getString("siasat"));
+                return tamasInfo;
+            }
         }
-
         return null; // TamasInfo not found
     }
 
     public ArrayList<TamasInfo> getTamasInfos() throws SQLException {
         ArrayList<TamasInfo> tamasInfos = new ArrayList<>();
-        PreparedStatement statement = connection.prepareStatement("SELECT * FROM tamas");
-        ResultSet resultSet = statement.executeQuery();
+        String selectAllSQL = "SELECT * FROM tamas";
+        try (PreparedStatement statement = connection.prepareStatement(selectAllSQL);
+             ResultSet resultSet = statement.executeQuery()) {
 
-        while (resultSet.next()) {
-            TamasInfo tamasInfo = new TamasInfo();
-            tamasInfo.setEmail(resultSet.getString("email"));
-            tamasInfo.setProfLink(resultSet.getString("profLink"));
-            tamasInfo.setPhoneNumber(resultSet.getString("phoneNumber"));
-            tamasInfo.setPhoneType(resultSet.getString("phoneType"));
-            tamasInfo.setAddress(resultSet.getString("Address"));
-            tamasInfo.setBirthday(resultSet.getDate("birthday"));
-            tamasInfo.setSiasat(resultSet.getString("Siasat"));
-            tamasInfos.add(tamasInfo);
+            while (resultSet.next()) {
+                TamasInfo tamasInfo = new TamasInfo();
+                tamasInfo.setEmail(resultSet.getString("email"));
+                tamasInfo.setProfLink(resultSet.getString("profLink"));
+                tamasInfo.setPhoneNumber(resultSet.getString("phoneNumber"));
+                tamasInfo.setPhoneType(resultSet.getString("phoneType"));
+                tamasInfo.setAddress(resultSet.getString("address"));
+                tamasInfo.setSiasat(resultSet.getString("siasat"));
+                tamasInfos.add(tamasInfo);
+            }
         }
-
         return tamasInfos;
     }
 }
