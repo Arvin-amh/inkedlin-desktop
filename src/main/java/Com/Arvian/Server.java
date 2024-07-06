@@ -12,7 +12,7 @@ public class Server {
     public static void main(String[] args) {
         try {
             Files.createDirectories(Paths.get("InkedLin/src/main/java/Com/Arvian/server/data"));
-            HttpServer server = HttpServer.create(new InetSocketAddress(8083), 0);
+            HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
             server.createContext("/users", new UserHandler());
             server.createContext("/follows", new FollowHandler());
             server.createContext("/hashtag", new HashtagHandler());
@@ -23,6 +23,7 @@ public class Server {
             server.createContext("/skills", new SkillsHandler());
             server.createContext("/posts", new PostHandler());
             server.createContext("/media", new MediaHandler());
+            server.createContext("/comments", new CommentHandler());
             server.createContext("/tamas", new TamasHandler());
             server.createContext("/edu", new EducationHandler());
             server.start();

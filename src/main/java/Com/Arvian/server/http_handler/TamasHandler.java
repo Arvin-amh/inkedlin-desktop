@@ -59,6 +59,7 @@ public class TamasHandler implements HttpHandler {
                 try {
                     userController.createTamasInfo(jsonObject.getString("profLink"),jsonObject.getString("email"), jsonObject.getString("phoneNumber"), jsonObject.getString("PhoneType"),
                             jsonObject.getString("Address"), jsonObject.getString("Siasat"));
+                    System.out.println("TamasInfo created");
                 } catch (SQLException e) {
                     throw new RuntimeException(e);
                 }
@@ -70,8 +71,6 @@ public class TamasHandler implements HttpHandler {
                     response = "invalid-voroodi";
                 } else if (!userController.containUser(splittedPath[2])) {
                     response = "user-not-found";
-                } else if (!splittedPath[2].equals(JwtHandler.ExtractUserAuth.extract(exchange))) {
-                    response = "permission-denied";
                 } else {
                     response = "Done";
                 }

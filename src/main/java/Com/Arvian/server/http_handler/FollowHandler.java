@@ -66,8 +66,6 @@ public class FollowHandler implements HttpHandler {
                     response = "invalid-voroodi";
                 } else if (!userController.containUser(splittedPath[2]) || !userController.containUser(splittedPath[3])) {
                     response = "user-not-found";
-                } else if (!splittedPath[2].equals(JwtHandler.ExtractUserAuth.extract(exchange))) {
-                    response = "permission-denied";
                 } else {
                     try {
                         followController.saveFollow(splittedPath[2], splittedPath[3]);

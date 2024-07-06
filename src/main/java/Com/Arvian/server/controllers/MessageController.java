@@ -1,9 +1,8 @@
 package Com.Arvian.server.controllers;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import Com.Arvian.server.data_access.MessageDAO;
 import Com.Arvian.server.models.Message;
+
 import java.sql.SQLException;
 import java.util.ArrayList;
 
@@ -18,11 +17,10 @@ public class MessageController {
         messageDAO.saveMessage(new Message(id, sender, receiver, text));
     }
 
-    public String getMessages(String u1, String u2) throws SQLException, JsonProcessingException {
+    public String getMessages(String u1, String u2) throws SQLException {
         ArrayList<Message> messages = messageDAO.getMessages(u1, u2);
-        ObjectMapper objectMapper = new ObjectMapper();
-        String response = objectMapper.writeValueAsString(messages);
-        return response;
+        if (messages == null) return null;
+        return listToJson(messages);
     }
 
     public void deleteMessage(String id) throws SQLException {
@@ -33,12 +31,32 @@ public class MessageController {
         messageDAO.deleteAll();
     }
 
-    public String getNotify(String receiver, int cnt) throws SQLException, JsonProcessingException {
+    public String getNotify(String receiver, int cnt) throws SQLException {
         ArrayList<Message> messages = messageDAO.getNotify(receiver);
-//		Collections.sort(messages);
+        if (messages == null) return null;
         cnt = Integer.min(cnt, messages.size());
-        ObjectMapper objectMapper = new ObjectMapper();
-        String response = objectMapper.writeValueAsString(messages.subList(messages.size() - cnt, messages.size()));
-        return response;
+        return listToJson(new ArrayList<>(messages.subList(messages.size() - cnt, messages.size())));
+    }
+
+    private String messageToJson(Message message) {
+        return "{"
+                + "\"id\":\"" + message.getId() + "\","
+                + "\"sender\":\"" + message.getSender() + "\","
+                + "\"receiver\":\"" + message.getReceiver() + "\","
+                + "\"text\":\"" + message.getText() + "\""
+                + "}";
+    }
+
+    private <T> String listToJson(ArrayList<T> list) {
+        StringBuilder json = new StringBuilder("[");
+        for (int i = 0; i < list.size(); i++) {
+            T item = list.get(i);
+            if (i > 0) json.append(",");
+            if (item instanceof Message) {
+                json.append(messageToJson((Message) item));
+            }
+        }
+        json.append("]");
+        return json.toString();
     }
 }

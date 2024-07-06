@@ -71,8 +71,6 @@ public class LikeHandler implements HttpHandler {
                     response = "invalid-voroodi";
                 } else if (!userController.containUser(splittedPath[2])) {
                     response = "user-not-found";
-                } else if (!splittedPath[2].equals(JwtHandler.ExtractUserAuth.extract(exchange))) {
-                    response = "permission-denied";
                 } else {
                     try {
                         likeController.createLike(splittedPath[2], splittedPath[3]);

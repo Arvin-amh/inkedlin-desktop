@@ -2,8 +2,6 @@ package Com.Arvian.server.controllers;
 
 import Com.Arvian.server.data_access.LikeDAO;
 import Com.Arvian.server.models.Like;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -39,29 +37,45 @@ public class LikeController {
         return likeDAO.getLikesCount(postId);
     }
 
-    public String getLikes() throws SQLException, JsonProcessingException {
+    public String getLikes() throws SQLException {
         ArrayList<Like> likes = likeDAO.getLikes();
         if (likes == null) return null;
-        ObjectMapper objectMapper = new ObjectMapper();
-        return objectMapper.writeValueAsString(likes);
+        return listToJson(likes);
     }
 
-    public String getLikesByPostId(String postId) throws SQLException, JsonProcessingException {
+    public String getLikesByPostId(String postId) throws SQLException {
         ArrayList<Like> likes = likeDAO.getLikesByPostId(postId);
         if (likes == null) return null;
-        ObjectMapper objectMapper = new ObjectMapper();
-        return objectMapper.writeValueAsString(likes);
+        return listToJson(likes);
     }
 
-    public String getLikesByUserId(String userId) throws SQLException, JsonProcessingException {
+    public String getLikesByUserId(String userId) throws SQLException {
         ArrayList<Like> likes = likeDAO.getLikesByUserId(userId);
         if (likes == null) return null;
-        ObjectMapper objectMapper = new ObjectMapper();
-        return objectMapper.writeValueAsString(likes);
+        return listToJson(likes);
     }
 
     public boolean isLiked(String userId, String postId) throws SQLException {
         return likeDAO.isLiked(userId, postId);
     }
-}
 
+    private String likeToJson(Like like) {
+        return "{"
+                + "\"userId\":\"" + like.getUserId() + "\","
+                + "\"postId\":\"" + like.getPostId() + "\""
+                + "}";
+    }
+
+    private <T> String listToJson(ArrayList<T> list) {
+        StringBuilder json = new StringBuilder("[");
+        for (int i = 0; i < list.size(); i++) {
+            T item = list.get(i);
+            if (i > 0) json.append(",");
+            if (item instanceof Like) {
+                json.append(likeToJson((Like) item));
+            }
+        }
+        json.append("]");
+        return json.toString();
+    }
+}

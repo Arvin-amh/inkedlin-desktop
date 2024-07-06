@@ -37,7 +37,7 @@ public class UserHandler implements HttpHandler {
                     try {
                         //System.out.println("get");
                         response = userController.getUserById(userId);
-                        System.out.println("response: " + response);
+                        //System.out.println("response: " + response);
                         if (response == null) response = "No-User";
                     } catch (SQLException e) {
                         e.printStackTrace();

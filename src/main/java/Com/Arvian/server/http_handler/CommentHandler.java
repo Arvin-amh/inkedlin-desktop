@@ -74,8 +74,6 @@ public class CommentHandler implements HttpHandler {
                     response = "invalid-voroodi";
                 } else if (!userController.containUser(splittedPath[2])) {
                     response = "user-not-found";
-                } else if (!splittedPath[2].equals(JwtHandler.ExtractUserAuth.extract(exchange))) {
-                    response = "permission-denied";
                 } else {
                     try {
                         commentController.createComment(splittedPath[4], splittedPath[2], splittedPath[3], splittedPath[5]);
