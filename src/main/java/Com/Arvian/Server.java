@@ -26,6 +26,7 @@ public class Server {
             server.createContext("/comments", new CommentHandler());
             server.createContext("/tamas", new TamasHandler());
             server.createContext("/edu", new EducationHandler());
+            server.createContext("/connect", new ConnectHandler());
             server.start();
         } catch (IOException e) {
             e.printStackTrace();

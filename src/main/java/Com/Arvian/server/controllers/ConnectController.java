@@ -1,7 +1,6 @@
 package Com.Arvian.server.controllers;
 
 import Com.Arvian.server.data_access.ConnectDAO;
-import Com.Arvian.server.data_access.FollowDAO;
 import Com.Arvian.server.data_access.UserDAO;
 import Com.Arvian.server.models.Connect;
 import Com.Arvian.server.models.Follow;
