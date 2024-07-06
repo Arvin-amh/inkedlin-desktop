@@ -52,7 +52,6 @@ public class Like {
                 "id='" + id + '\'' +
                 ", userId='" + userId + '\'' +
                 ", postId='" + postId + '\'' +
-                ", createdAt=" + createdAt +
                 '}';
     }
 }

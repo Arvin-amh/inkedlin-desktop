@@ -1,12 +1,14 @@
 package com.arvian.client;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -21,7 +23,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.ResourceBundle;
 
-public class PostBox extends BorderPane {
+public class PostBox extends AnchorPane implements Initializable{
     @FXML
     private TextField comment_;
 
@@ -58,13 +60,32 @@ public class PostBox extends BorderPane {
     public PostBox(Post pst) throws IOException{
         this.post = pst;
         this.user = getUser(post.getOwnerId());
+    }
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
         setProfileName();
         setProfileImage();
-        like_count.setText("" + numLikes(post.getPostId()));
-        comment_count.setText("" + numComments(post.getPostId()));
+        try {
+            like_count.setText("" + numLikes(post.getPostId()));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        try {
+            comment_count.setText("" + numComments(post.getPostId()));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         text.setText(post.getText());
-        likes = Likelist(post.getPostId());
-        comments = Commentlist(post.getPostId());
+        try {
+            likes = Likelist(post.getPostId());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        try {
+            comments = Commentlist(post.getPostId());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void setProfileName(){
@@ -78,7 +99,7 @@ public class PostBox extends BorderPane {
         User user = new User("", "", "", "", "", "");
         try {
             HelloApplication m = new HelloApplication();
-            URL url = new URL("http://localhost:8083/users/" + id);
+            URL url = new URL("http://localhost:8080/users/" + id);
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
             con.setRequestMethod("GET");
             int responseCode = con.getResponseCode();
@@ -90,6 +111,7 @@ public class PostBox extends BorderPane {
             }
             in.close();
             String response = response1.toString();
+//            System.out.println("Response: " + response);
             JSONObject obj = new JSONObject(response);
             user = new User(obj.getString("id"), obj.getString("pass"),
                     obj.getString("firstName"), obj.getString("lastName"),
@@ -102,7 +124,7 @@ public class PostBox extends BorderPane {
     }
     public int numLikes(String postId) throws IOException {
         String response;
-        URL url = new URL("http://localhost:8083/likers" + "/" + postId);
+        URL url = new URL("http://localhost:8080/likes/likers" + "/" + postId);
         HttpURLConnection con = (HttpURLConnection) url.openConnection();
         con.setRequestMethod("GET");
         int responseCode = con.getResponseCode();
@@ -119,14 +141,14 @@ public class PostBox extends BorderPane {
         int ans = 0;
         for (String t: users) {
             JSONObject obj = new JSONObject(t);
-            //Like l = new Like(obj.getString("userId"), obj.getString("postId"));
+            Like l = new Like(obj.getString("userId"), obj.getString("postId"));
             ans ++;
         }
         return ans;
     }
     public static ArrayList<Like> Likelist(String postId) throws IOException{
         String response;
-        URL url = new URL("http://localhost:8083/likers" + "/" + postId);
+        URL url = new URL("http://localhost:8080/likes/likers" + "/" + postId);
         HttpURLConnection con = (HttpURLConnection) url.openConnection();
         con.setRequestMethod("GET");
         int responseCode = con.getResponseCode();
@@ -150,7 +172,7 @@ public class PostBox extends BorderPane {
     }
     public static ArrayList<Comment> Commentlist(String postId) throws IOException {
         String response;
-        URL url = new URL("http://localhost:8083/Commenters" + "/" + postId);
+        URL url = new URL("http://localhost:8080/comments/commenters" + "/" + postId);
         HttpURLConnection con = (HttpURLConnection) url.openConnection();
         con.setRequestMethod("GET");
         int responseCode = con.getResponseCode();
@@ -174,7 +196,7 @@ public class PostBox extends BorderPane {
     }
     public int numComments(String postId) throws IOException {
         String response;
-        URL url = new URL("http://localhost:8083/commenters" + "/" + postId);
+        URL url = new URL("http://localhost:8080/comments/commenters" + "/" + postId);
         HttpURLConnection con = (HttpURLConnection) url.openConnection();
         con.setRequestMethod("GET");
         int responseCode = con.getResponseCode();
@@ -204,5 +226,53 @@ public class PostBox extends BorderPane {
         for(int i = 0; i < arr.length; i++)
             arr[i] = array.optString(i);
         return arr;
+    }
+
+    public TextField getComment_() {
+        return comment_;
+    }
+
+    public ImageView getComment_list() {
+        return comment_list;
+    }
+
+    public ImageView getForward() {
+        return forward;
+    }
+
+    public ImageView getImage() {
+        return image;
+    }
+
+    public Label getLike_count() {
+        return like_count;
+    }
+
+    public Label getComment_count() {
+        return comment_count;
+    }
+
+    public ImageView getLike_list() {
+        return like_list;
+    }
+
+    public ImageView getProfile_avatar() {
+        return profile_avatar;
+    }
+
+    public TextArea getText() {
+        return text;
+    }
+
+    public Label getUsername() {
+        return username;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public Post getPost() {
+        return post;
     }
 }

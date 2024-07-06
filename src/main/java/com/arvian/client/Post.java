@@ -29,8 +29,8 @@ public class Post {
     @JsonProperty("viewsCount")
     private int viewsCount;
 
-//    @JsonProperty("createdAt")
-//    private Date createdAt;
+    @JsonProperty("createdAt")
+    private Date createdAt;
 
     public Post(String postId, String ownerId, String text, int likesCount, int commentsCount, int sharesCount, int viewsCount, String pospicLoc) {
         this.postId = postId;

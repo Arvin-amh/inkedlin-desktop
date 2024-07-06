@@ -47,7 +47,7 @@ public class LoginController{
         else if(pass.getText().length() == 0)
             warning.setText("password field is empty!");
         try{
-            URL url = new URL("http://localhost:8083/meet/" + email.getText() +
+            URL url = new URL("http://localhost:8080/meet/" + email.getText() +
                     "/" + pass.getText());
             HttpURLConnection connection = ((HttpURLConnection) url.openConnection());
             connection.setRequestMethod("GET");
@@ -65,7 +65,7 @@ public class LoginController{
                 warning.setText(response);
             }else {
                 HelloApplication m = new HelloApplication();
-                url = new URL("http://localhost:8083/users/" + email.getText());
+                url = new URL("http://localhost:8080/users/" + email.getText());
                 connection = (HttpURLConnection) url.openConnection();
                 connection.setRequestMethod("GET");
                 responseCode = connection.getResponseCode();

@@ -84,7 +84,7 @@
 //    @FXML
 //    private void handlePostButton(ActionEvent event) {
 //        if (!text.getText().trim().isEmpty()) {
-//            Post post = new Post("",HelloApplication.mainUser.getId(),text.getText(),user_picture.getImage().getUrl());
+//            Post post = new Post();
 //            for (File picture : pictures) {
 //                post.setPostpicLoc(picture.toURI().toString());
 //            }
@@ -106,7 +106,7 @@
 //    private String savePost(Post post) throws IOException {
 //        try {
 //            String response;
-//            URL url = new URL("http://localhost:8083/posts/" + post.getOwnerId());
+//            URL url = new URL("http://localhost:8080/posts/" + post.getOwnerId());
 //            HttpURLConnection con = (HttpURLConnection) url.openConnection();
 //            con.setRequestProperty("Authorization", "Bearer " + "your_token_here");
 //
@@ -135,7 +135,7 @@
 //        for (int i = 0; i < pictures.size(); i++) {
 //            File file = pictures.get(i);
 //            try {
-//                URL url = new URL("http://localhost:8083/media/" + "user_id" + "/" + postId + "(" + i + ")" + "/png");
+//                URL url = new URL("http://localhost:8080/media/" + "user_id" + "/" + postId + "(" + i + ")" + "/png");
 //                HttpURLConnection con = (HttpURLConnection) url.openConnection();
 //                con.setRequestProperty("Authorization", "Bearer " + "your_token_here");
 //

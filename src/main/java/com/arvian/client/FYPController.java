@@ -2,8 +2,13 @@ package com.arvian.client;
 
 import com.almasb.fxgl.entity.action.Action;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -20,12 +25,18 @@ import java.util.HashMap;
 import java.util.ResourceBundle;
 
 public class FYPController implements Initializable {
+    @FXML
     private VBox postVbox;
+    @FXML
+    private ScrollPane postScrollPane;
     private static ArrayList<Post> posts;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        postVbox = new VBox();
+//        postVbox.setSpacing(50);
+//        postScrollPane.setContent(postVbox);
+//        postVbox.setStyle("-fx-background-color: #000066;");
+//        postScrollPane.setStyle("-fx-border-color: #192841;" + "-fx-background: #192841;" + "track-background-color: #192841;" + "-fx-focus-color: transparent;" + "-fx-faint-focus-color: transparent;");
         posts = new ArrayList<>();
         try {
             posts = getAllPosts();
@@ -47,11 +58,10 @@ public class FYPController implements Initializable {
             }
         }
     }
-
     public static ArrayList<Post> getAllPosts() throws IOException {
         ArrayList<Post> res = new ArrayList<>();
         try {
-            URL url = new URL("http://localhost:8083/posts");
+            URL url = new URL("http://localhost:8080/posts");
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
             con.setRequestMethod("GET");
             int responseCode = con.getResponseCode();
@@ -68,6 +78,7 @@ public class FYPController implements Initializable {
                 return res;
             }
             JSONArray obj = new JSONArray(response);
+            System.out.println("JSONArray: " + obj.toString()); // Print JSONArray
             String[] postss = toStringArray(obj);
             for (String t : postss) {
                 JSONObject jsonObject = new JSONObject(t);
@@ -79,24 +90,15 @@ public class FYPController implements Initializable {
         } catch (ConnectException e) {
             System.out.println("Connection failed: " + e.getMessage());
         } catch (JSONException e) {
-            System.err.println("JSON parsing error: " + e.getMessage());
+            System.err.println("JSON parsing error: + getAllPost" + e.getMessage());
         }
         return res;
-    }
-
-    public static String[] toStringArray(JSONArray array) {
-        if (array == null) return new String[0];
-
-        String[] arr = new String[array.length()];
-        for (int i = 0; i < arr.length; i++)
-            arr[i] = array.optString(i);
-        return arr;
     }
 
     public static User getUser(String id) throws IOException {
         User user = new User("", "", "", "", "", "");
         try {
-            URL url = new URL("http://localhost:8083/users/" + id);
+            URL url = new URL("http://localhost:8080/users/" + id);
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
             con.setRequestMethod("GET");
             int responseCode = con.getResponseCode();
@@ -119,14 +121,14 @@ public class FYPController implements Initializable {
         } catch (ConnectException e) {
             System.out.println("Connection failed: " + e.getMessage());
         } catch (JSONException e) {
-            System.err.println("JSON parsing error: " + e.getMessage());
+            System.err.println("JSON parsing error: get user" + e.getMessage());
         }
         return user;
     }
 
     public static boolean IsFollowing(String user1, String user2) throws IOException {
         try {
-            URL url = new URL("http://localhost:8080/followings/" + user1);
+            URL url = new URL("http://localhost:8080/follows/followings/" + user1);
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
             con.setRequestMethod("GET");
             int responseCode = con.getResponseCode();
@@ -153,7 +155,7 @@ public class FYPController implements Initializable {
         } catch (ConnectException e) {
             System.out.println("Connection failed: " + e.getMessage());
         } catch (JSONException e) {
-            System.err.println("JSON parsing error: " + e.getMessage());
+            System.err.println("JSON parsing error: Is Following" + e.getMessage());
         }
         return false;
     }
@@ -161,7 +163,7 @@ public class FYPController implements Initializable {
     public static boolean isLikedByFollowing(String user1, String p) throws IOException {
         HashMap<String, String> followings = new HashMap<>();
         try {
-            URL url = new URL("http://localhost:8083/follows/followings/" + user1);
+            URL url = new URL("http://localhost:8080/follows/followings/" + user1);
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
             con.setRequestMethod("GET");
             int responseCode = con.getResponseCode();
@@ -192,43 +194,75 @@ public class FYPController implements Initializable {
         } catch (ConnectException e) {
             System.out.println("Connection failed: " + e.getMessage());
         } catch (JSONException e) {
-            System.err.println("JSON parsing error: " + e.getMessage());
+            System.err.println("JSON parsing error: is isLikedByFollowing " + e.getMessage());
         }
         return false;
     }
 
     public static ArrayList<Like> Likelist(String postId) throws IOException {
-        ArrayList<Like> likess = new ArrayList<>();
+        ArrayList<Like> likes = new ArrayList<>();
+        HttpURLConnection con = null;
+        BufferedReader in = null;
+
         try {
-            URL url = new URL("http://localhost:8083/likers/" + postId);
-            HttpURLConnection con = (HttpURLConnection) url.openConnection();
+            URL url = new URL("http://localhost:8080/likes/likers/" + postId);
+            con = (HttpURLConnection) url.openConnection();
             con.setRequestMethod("GET");
+
             int responseCode = con.getResponseCode();
-            BufferedReader in = new BufferedReader(new InputStreamReader(con.getInputStream()));
-            StringBuilder response1 = new StringBuilder();
-            String inputline;
-            while ((inputline = in.readLine()) != null) {
-                response1.append(inputline);
+            if (responseCode != 200) {
+                throw new IOException("Failed to get likers: HTTP error code: " + responseCode);
             }
-            in.close();
-            String response = response1.toString();
+
+            in = new BufferedReader(new InputStreamReader(con.getInputStream()));
+            StringBuilder responseBuilder = new StringBuilder();
+            String inputLine;
+            while ((inputLine = in.readLine()) != null) {
+                responseBuilder.append(inputLine);
+            }
+            String response = responseBuilder.toString();
             System.out.println("Received likers JSON: " + response);
+
             if (response.isEmpty() || response.equals("[]")) {
-                return likess;
+                return likes;
             }
-            JSONArray jsonObject = new JSONArray(response);
-            String[] users = toStringArray(jsonObject);
-            for (String t : users) {
-                JSONObject obj = new JSONObject(t);
-                Like l = new Like(obj.getString("userId"), obj.getString("postId"));
-                likess.add(l);
+
+            JSONArray jsonArray = new JSONArray(response);
+            for (int i = 0; i < jsonArray.length(); i++) {
+                JSONObject obj = jsonArray.getJSONObject(i);
+                Like like = new Like(obj.getString("userId"), obj.getString("postId"));
+                likes.add(like);
             }
         } catch (ConnectException e) {
-            System.out.println("Connection failed: " + e.getMessage());
+            System.err.println("Connection failed: " + e.getMessage());
         } catch (JSONException e) {
-            System.err.println("JSON parsing error: " + e.getMessage());
+
+            System.err.println("JSON parsing error: Like List" + e.getMessage());
+        } catch (IOException e) {
+            System.err.println("IO error: " + e.getMessage());
+        } finally {
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (IOException e) {
+                    System.err.println("Failed to close BufferedReader: " + e.getMessage());
+                }
+            }
+            if (con != null) {
+                con.disconnect();
+            }
         }
-        return likess;
+        return likes;
+    }
+
+    public static String[] toStringArray(JSONArray array) {
+        if(array == null)
+            return new String[0];
+
+        String[] arr = new String[array.length()];
+        for(int i = 0; i < arr.length; i++)
+            arr[i] = array.optString(i);
+        return arr;
     }
 
     public void setNewPost_button(ActionEvent actionEvent) {
@@ -236,6 +270,17 @@ public class FYPController implements Initializable {
         try {
             HelloApplication m = new HelloApplication();
             m.updateScene("NewPost");
+        } catch (ConnectException e) {
+            System.out.println("Connection failed: " + e.getMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    public void setEditProfile_button(ActionEvent actionEvent) {
+        System.out.println("Edit Profile");
+        try {
+            HelloApplication m = new HelloApplication();
+            m.updateScene("EditProfile");
         } catch (ConnectException e) {
             System.out.println("Connection failed: " + e.getMessage());
         } catch (IOException e) {

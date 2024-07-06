@@ -46,33 +46,7 @@ public class HelloApplication extends Application {
             case "NewPost":
                 stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("NewPost.fxml"))).load()));
                 break;
-//            case "Timeline":
-//                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("Timeline.fxml"))).load()));
-//                break;
-//            case "Post":
-//                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("Post.fxml"))).load()));
-//                break;
-//            case "Search":
-//                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("Search.fxml"))).load()));
-//                break;
-//            case "Direct":
-//                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("Direct.fxml"))).load()));
-//                break;
-//            case "EditProf":
-//                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("EditProf.fxml"))).load()));
-//                break;
-//            case "UserView":
-//                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("UserView.fxml"))).load()));
-//                break;
-//            case "Postview":
-//                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("PostView.fxml"))).load()));
-//                break;
-//            case "DirectView":
-//                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("DirectView.fxml"))).load()));
-//                break;
-//            case "TrendPage":
-//                stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("TrendPage.fxml"))).load()));
-//                break;
+
             case "fyp":
                 stge.setScene(new Scene((new FXMLLoader(HelloApplication.class.getResource("fyp.fxml"))).load()));
                 break;

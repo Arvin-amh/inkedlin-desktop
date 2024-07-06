@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="641.0" prefWidth="749.0" stylesheets="@../../../fypstyle.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.arvian.client.FYPController">
@@ -94,7 +95,7 @@
                         </ImageView>
                      </graphic>
                   </Button>
-                  <Button fx:id="Profile" layoutX="14.0" layoutY="22.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="128.0" text="PROFILE" GridPane.rowIndex="1">
+                  <Button fx:id="Profile" layoutX="14.0" layoutY="22.0" mnemonicParsing="false" onAction="#setEditProfile_button" prefHeight="42.0" prefWidth="146.0" text="EDIT PROFILE" GridPane.rowIndex="1">
                      <graphic>
                         <ImageView fitHeight="89.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -118,6 +119,13 @@
       </AnchorPane>
    </left>
    <center>
-      <ScrollPane prefHeight="538.0" prefWidth="568.0" BorderPane.alignment="CENTER" />
+      <ScrollPane prefHeight="538.0" prefWidth="568.0" BorderPane.alignment="CENTER">
+         <content>
+            <ScrollPane fx:id="postScrollPane" prefHeight="547.0" prefWidth="626.0">
+               <content>
+                  <VBox fx:id="postVbox" prefHeight="534.0" prefWidth="593.0" />
+               </content>
+            </ScrollPane>
+         </content></ScrollPane>
    </center>
 </BorderPane>

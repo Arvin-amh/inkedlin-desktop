@@ -56,7 +56,7 @@ public class SignUpController implements Initializable {
         else if ((pass.getText().length() < 6) || !(pass.getText().equals(confirm_pass.getText())))
             warning.setText("Password is invalid!");
         else {
-            URL url = new URL("http://localhost:8083/users");
+            URL url = new URL("http://localhost:8080/users");
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
             connection.setRequestMethod("GET");
 
@@ -83,7 +83,7 @@ public class SignUpController implements Initializable {
                 warning.setText("This Email already exists!");
             } else {
                 User user = new User(email.getText(), pass.getText(), name.getText(), familyname.getText());
-                url = new URL("http://localhost:8083/users");
+                url = new URL("http://localhost:8080/users");
                 connection = (HttpURLConnection) url.openConnection();
 
                 String json = userToJson(user);
@@ -115,6 +115,10 @@ public class SignUpController implements Initializable {
                     warning.setText("Server error");
             }
         }
+    }
+    public void setLogin_button (ActionEvent actionEvent) throws Exception {
+        HelloApplication tmp = new HelloApplication();
+        tmp.updateScene("Login");
     }
 
     public static String[] toStringArray(JSONArray array) {
