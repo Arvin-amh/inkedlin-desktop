@@ -42,6 +42,11 @@ public class Post {
         this.viewsCount = viewsCount;
         this.postPicLoc = pospicLoc;
     }
+    public Post(String ownerId, String text, String postPicLoc) {
+        this.ownerId = ownerId;
+        this.text = text;
+        this.postPicLoc = postPicLoc;
+    }
 
     public Post() {
 

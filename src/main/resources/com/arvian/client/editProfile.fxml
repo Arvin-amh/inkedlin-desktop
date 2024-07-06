@@ -39,7 +39,7 @@
                                           <Image url="@pic/icons8-profile-96.png" />
                                        </image>
                                     </ImageView>
-                                    <Button fx:id="upload_profile" mnemonicParsing="false" prefHeight="26.0" prefWidth="165.0" text="Upload Profile Picture" />
+                                    <Button fx:id="upload_profile" mnemonicParsing="false" onAction="#handleSelectImage" prefHeight="26.0" prefWidth="165.0" text="Upload Profile Picture" />
                                     <Label alignment="CENTER" prefHeight="17.0" prefWidth="166.0" text="max : 400*400 pixel and 1 Mg">
                                        <font>
                                           <Font size="10.0" />
